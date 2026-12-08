@@ -30,7 +30,7 @@ body[data-cs="fis"] .closing{background:var(--pf-dark)!important}
 body[data-cs="fis"] .closing p{color:rgba(255,255,255,.72)!important}
 body[data-cs="fis"] .closing .eyebrow{color:var(--pf-dark-muted)!important}
 body[data-cs="fis"] .closing a{border-radius:999px!important}
-body[data-cs="fis"]>footer{display:none}
+body[data-cs="fis"]>footer:not(.pffoot){display:none}
 
 /* ---------- Health: case-study text only (product screens keep DM Sans) ---------- */
 body[data-cs="health"] .cs-h1,body[data-cs="health"] .cs-h2,body[data-cs="health"] .cs-h3{font-family:var(--pf-display);font-weight:500!important;letter-spacing:-.025em}

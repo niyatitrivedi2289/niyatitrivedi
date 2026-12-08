@@ -110,8 +110,10 @@
         '<span class="pfnext-txt"><span class="pfnext-k">' + kicker + '</span><span class="pfnext-t">' + esc(p.title) + '</span>' +
         (p.summary ? '<span class="pfnext-d">' + esc(p.summary) + '</span>' : '') + '</span></a>';
     }
-    var nav = document.createElement('nav');
+    /* a <div> rather than <nav>, so page styles aimed at the page's own nav bar don't move it */
+    var nav = document.createElement('div');
     nav.className = 'pfnext';
+    nav.setAttribute('role', 'navigation');
     nav.setAttribute('aria-label', 'More case studies');
     nav.innerHTML = '<div class="pfnext-in">' + card(prev, 'prev') + card(next, 'next') + '</div>';
     return nav;
