@@ -1691,6 +1691,25 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 .ak-sub .im-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:#FFF8DB;color:#8B6E00;margin-bottom:10px}
 .ak-sub .im-how{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:13px;color:var(--ink-faint);line-height:1.5}
 .ak-sub .im-how b{color:var(--ink-muted);font-weight:700}
+.ak-tl{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.ak-tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--border)}
+.ak-tl li{position:relative;padding-top:40px}
+.ak-tl li::before{content:"";position:absolute;top:8px;left:0;width:16px;height:16px;border-radius:999px;background:var(--surface-card);border:2px solid var(--ink-faint)}
+.ak-tl li.key::before{background:#4BCD3E;border-color:#4BCD3E}
+.ak-tl .when{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;background:#F2F2EF;color:var(--ink-muted);padding:3px 10px;margin-bottom:8px}
+.ak-tl b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.ak-tl p{font-size:14px;margin:0;max-width:none}
+.ak-why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.ak-why .ak-stat .n{font-size:36px}
+.ak-big-quote{margin-top:20px;border-left:3px solid #4BCD3E;padding:6px 0 6px 20px;font-family:var(--serif);font-size:22px;line-height:1.35;color:var(--ink)}
+.ak-big-quote span{display:block;margin-top:8px;font-family:var(--sans);font-size:13px;color:var(--ink-faint)}
+.ak-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.ak-next ul{list-style:none;margin:12px 0 0;padding:0}
+.ak-next li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:15px;color:var(--ink)}
+.ak-next li:last-child{border-bottom:0}
+.ak-next li::before{content:'✓';color:var(--accent-green);font-weight:700}
+.ak-next .rec li::before{content:'→';color:var(--accent)}
+@media (max-width:860px){.ak-tl{grid-template-columns:1fr;gap:0}.ak-tl::before{top:0;bottom:0;left:7px;right:auto;width:2px;height:auto}.ak-tl li{padding:0 0 22px 32px}.ak-tl li::before{top:2px}.ak-why,.ak-next{grid-template-columns:1fr}}
 .ak-quote{margin-top:40px;font-family:var(--serif);font-size:30px;line-height:1.25;color:var(--ink);max-width:760px;letter-spacing:-.01em}
 .ak-quote span{color:var(--accent)}
 @media (max-width:860px){.ak-stats{grid-template-columns:1fr 1fr}.ak-figs,.ak-journey,.ak-options,.ak-learn,.ak-flow,.ak-patterns{grid-template-columns:1fr}}
@@ -1706,13 +1725,25 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
     <div class="ak-stat"><div class="n">60</div><div class="l">NPS from 50 developers. They liked the portal, not the path to a key</div></div>
     <div class="ak-stat warn"><div class="n">9</div><div class="l">Steps to get a key and paste it where it's needed</div></div>
   </div>
-  <p class="ak-note">Baseline from usability testing on the live site.</p>
+  <p class="ak-note">Baseline from a benchmark study: participants did four tasks on the live site and on an InVision prototype, to set a score for future comparison. NPS comes from a survey of 50 developers.</p>
 
   <div class="ak-figs">
     <figure class="ak-fig"><img src="assets/api-key/live-boarding.png" alt="Live Merchant Boarding API page with a Get API Keys button"><figcaption><b>The key lived in the wrong place</b>"Get API Keys" sat on the product page, not on the spec page where developers actually paste it.</figcaption></figure>
     <figure class="ak-fig"><img src="assets/api-key/live-cards.png" alt="Launchpad API cards on the live site"><figcaption><b>Too many clicks to a spec page</b>Every API card opened an overview first, so reaching a specific spec page took extra steps.</figcaption></figure>
   </div>
 
+
+  <div class="ak-sub">
+    <div class="eyebrow">How the research built up</div>
+    <h3>Four studies kept pointing at the same journey.</h3>
+    <ol class="ak-tl">
+      <li class="key"><span class="when">Benchmark</span><b>Live site scored</b><p>Logging in and getting a key had the lowest task success, 43% on average.</p></li>
+      <li><span class="when">Survey</span><b>50 developers</b><p>Integration took too long compared to Stripe, and clear documentation mattered most.</p></li>
+      <li class="key"><span class="when">2022</span><b>API key flow compared</b><p>Comparison studies on the API key flow, including the two MVP options below.</p></li>
+      <li><span class="when">2023</span><b>Developer interviews</b><p>Every developer valued trying APIs in a sandbox, and all preferred self-service.</p></li>
+      <li class="key"><span class="when">Outcome</span><b>Re-design recommended</b><p>"Re-design API key journey" made the list of top recommendations.</p></li>
+    </ol>
+  </div>
   <div class="ak-sub">
     <div class="eyebrow">What developers told us</div>
     <h3>Getting the key was half the job. Getting back was the hard part.</h3>
@@ -1737,6 +1768,16 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
     </div>
   </div>
 
+
+  <div class="ak-sub">
+    <div class="eyebrow">Why it mattered</div>
+    <h3>For most visitors, the API key was their first real taste of the product.</h3>
+    <div class="ak-why">
+      <div class="ak-stat"><div class="n">85%</div><div class="l">of on-site survey respondents weren't Worldpay customers yet. They were evaluating, so a confusing first step could lose them.</div></div>
+      <div class="ak-stat"><div class="n">100%</div><div class="l">of developers in the 2023 interviews preferred self-service. They wanted to get a key and try things without talking to anyone.</div></div>
+    </div>
+    <blockquote class="ak-big-quote">"I just want an out the box solution that only needs a few lines of code and a nuget package, to launch. Keep it simple."<span>Developer, survey of 50 developers</span></blockquote>
+  </div>
   <div class="ak-sub">
     <div class="eyebrow">Benchmark</div>
     <h3>How Google, Marqeta, Stripe, Adyen and Square handle it.</h3>
@@ -1786,6 +1827,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
   <div class="ak-sub">
     <div class="eyebrow">Testing the MVP</div>
     <h3>Two options, tested with developers.</h3>
+    <p>In 2022 we ran comparison studies on the API key flow. Two directions went head to head.</p>
     <div class="ak-options">
       <div class="round-card"><div class="round-badge">A</div><h3>Land on the dashboard</h3><p style="font-size:14px;margin:0">After login, go straight to the credentials dashboard, copy the key, and follow a link back to the spec page.</p></div>
       <div class="round-card"><div class="round-badge">B</div><h3>Back to where you left off</h3><p style="font-size:14px;margin:0">After login, return to the page you started on and carry on from there.</p></div>
@@ -1801,6 +1843,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
       <li>Two links on one API card sent people the wrong way.</li>
       <li>People wanted a heading above the field where the key goes.</li>
       <li>A simple step indicator would show where they are.</li>
+      <li>In wider testing, people preferred switching between the API spec and docs with a secondary navigation. That became the tabs in the ideal flow.</li>
     </ul>
   </div>
 
@@ -1823,6 +1866,16 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
     </div>
   </div>
 
+
+  <div class="ak-sub">
+    <div class="eyebrow">What happened next</div>
+    <h3>The research turned into a roadmap.</h3>
+    <p>Developer interviews in 2023 confirmed the direction. Re-designing the API key journey became one of the top recommendations, and the team acted on it.</p>
+    <div class="ak-next">
+      <div class="round-card rec"><h3>Recommended</h3><ul><li>Re-design the API key journey</li><li>Give users much more information before login</li><li>Prioritise documentation in the navigation</li></ul></div>
+      <div class="round-card"><h3>Actions taken</h3><ul><li>A complete re-design of the API key flow</li><li>Sandbox and production environments inside the logged-in dashboard</li><li>A home page with clear, developer-focused calls to action</li></ul></div>
+    </div>
+  </div>
   <div class="ak-sub">
     <span class="im-tag">How I'd measure it</span>
     <h3>Targets, not results.</h3>
