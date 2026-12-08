@@ -1296,6 +1296,11 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 .sd-link{margin-top:auto;font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none;display:inline-flex;gap:6px}
 .sd-link:hover{color:var(--ink)}
 .sd-live{display:block;font-size:12.5px;color:var(--ink-faint);line-height:1.45}
+.sd-test{border-top:1px solid var(--border);padding-top:14px}
+.sd-test label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:8px}
+.sd-test ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.sd-test li{display:flex;gap:10px;font-size:13.5px;line-height:1.5;color:var(--ink-muted)}
+.sd-test li::before{content:'→';color:var(--accent);flex-shrink:0}
 .m-card{width:100%;max-width:300px;background:#0E2832;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:16px}
 .m-card b{display:block;color:#fff;font-size:15px}
 .m-card i{display:block;font-style:normal;color:#8A9499;font-size:12px;margin:4px 0 14px}
@@ -1355,6 +1360,11 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 <div class="sd-demo" aria-hidden="true"><div class="m-find"><div class="m-step d"><em>✓</em>Size of business</div><div class="m-step c"><em>2</em>Business location<span class="ct">9 APIs</span></div><div class="m-step"><em>3</em>Type of API</div><div class="m-step"><em>4</em>Features</div></div></div>
 <div class="sd-body"><div class="sd-top"><span class="sd-n">04</span><h3>Solution finder</h3></div>
 <div class="sd-rows"><div><label>Before</label><p>New developers had to know Worldpay's product names to find anything — the most common reason they contacted sales.</p></div><div><label>Impact</label><p>Five plain-language questions match a business to ranked APIs. It became a highlight of the portal and still lives on docs.worldpay.com today.</p></div></div>
+<div class="sd-test"><label>What research and testing showed</label><ul>
+<li>Visitors came from very different businesses: 27% ISOs, 18% ISVs, 9% merchants and 27% other, including health and government. 85% weren't Worldpay customers yet. So the finder starts with the business, not product names.</li>
+<li>In 2021 usability tests, people liked the business-type question at the start and found the progress tracker helpful. The main complaint was too many questions.</li>
+<li>Later design tests confirmed it: people liked the finder and the business-type selector.</li>
+</ul></div>
 <a class="sd-link" href="/casestudy/fis/landing.html#api-finder">Try the solution finder →</a></div>
 </article>
 <article class="sd-card wide">
