@@ -665,6 +665,21 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 *::-webkit-scrollbar-thumb{background:rgba(160,180,190,.28);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
 *::-webkit-scrollbar-thumb:hover{background:rgba(160,180,190,.5);background-clip:padding-box}
 *::-webkit-scrollbar-button{display:none;width:0;height:0}
+
+.cs-tabs-wrap{padding:28px 0;border-top:1px solid var(--border);background:var(--surface)}
+.cs-tabs-wrap + .cs-panel > section:first-child{border-top:1px solid var(--border)}
+.cs-tabs-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px}
+.cs-tabs{display:flex;flex-wrap:wrap;gap:10px}
+.cs-tab{appearance:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:44px;padding:12px 18px;border-radius:12px;border:1px solid var(--border);background:var(--surface-card);color:var(--ink);font:inherit;transition:border-color .15s,background .15s}
+.cs-tab:hover{border-color:#C4CDD0}
+.cs-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cs-tab .t-n{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.cs-tab .t-l{font-size:15.5px;font-weight:600}
+.cs-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cs-tab[aria-selected="true"] .t-n{color:#4BCD3E}
+.cs-panel[hidden]{display:none}
+#api-key{scroll-margin-top:124px}
+@media (max-width:600px){.cs-tab{flex:1 1 100%}}
 </style>
 </head>
 <body id="top">
@@ -737,6 +752,14 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
   </div>
 </section>
 
+<div class="cs-tabs-wrap" data-where="top"><div class="container">
+  <div class="cs-tabs-label">Journeys in this case study</div>
+  <div class="cs-tabs" role="tablist" aria-label="Journeys in this case study">
+    <button type="button" class="cs-tab" role="tab" data-tab="portal" aria-selected="true" aria-controls="panel-portal"><span class="t-n">Journey 1</span><span class="t-l">Unifying two portals</span></button>
+    <button type="button" class="cs-tab" role="tab" data-tab="api-key" aria-selected="false" aria-controls="panel-api-key"><span class="t-n">Journey 2</span><span class="t-l">Getting an API key</span></button>
+  </div>
+</div></div>
+<div class="cs-panel" id="panel-portal" role="tabpanel" data-panel="portal">
 <!-- ── 2. OVERVIEW ── -->
 <section id="overview">
   <div class="container">
@@ -1066,7 +1089,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
         <p style="font-size:13px; color:var(--ink-muted); margin-bottom:8px;">6 participants · Mid-fidelity</p>
         <ul class="round-list">
           <li>Stepped onboarding reduced confusion by 60% vs baseline</li>
-          <li>Test key flow was still too long — reduced to 3 steps</li>
+          <li>Test key flow was still too long — the Get API key journey was redesigned from 9 steps to 4 to 5</li>
           <li>Developers wanted code examples immediately, not after setup</li>
         </ul>
       </div>
@@ -1618,6 +1641,209 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
   </div>
 </section>
 
+</div>
+<div class="cs-panel" id="panel-api-key" role="tabpanel" data-panel="api-key" hidden>
+<!-- ── API KEY JOURNEY (deep dive) ── -->
+<section id="api-key">
+<style>
+.ak-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.ak-stat{background:var(--surface-card);border:1px solid var(--border);border-radius:14px;padding:24px}
+.ak-stat .n{font-family:var(--serif);font-size:44px;line-height:1;color:var(--ink);font-weight:600}
+.ak-stat .n small{font-size:20px;color:var(--ink-muted);font-weight:600;margin-left:4px}
+.ak-stat .l{margin-top:10px;font-size:14px;color:var(--ink-muted);line-height:1.45}
+.ak-stat.warn .n{color:#B23A2E}
+.ak-note{margin-top:14px;font-size:13px;color:var(--ink-faint)}
+.ak-figs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
+.ak-figs.one{grid-template-columns:1fr}
+.ak-fig{margin:0;background:var(--surface-card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.ak-fig img{display:block;width:100%;height:auto;border-bottom:1px solid var(--border);background:#F1F4F5}
+.ak-fig figcaption{padding:14px 18px;font-size:13px;color:var(--ink-muted);line-height:1.5}
+.ak-fig figcaption b{color:var(--ink);display:block;font-size:14px;margin-bottom:2px}
+.ak-sub{margin-top:72px}
+.ak-sub h3{font-family:var(--serif);font-size:26px;line-height:1.2;color:var(--ink);margin:10px 0 12px;letter-spacing:-.01em}
+.ak-patterns{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.ak-pattern{background:var(--surface-card);border:1px solid var(--border);border-radius:14px;padding:22px}
+.ak-pattern .who{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.ak-pattern b{display:block;margin:8px 0 6px;color:var(--ink);font-size:15.5px}
+.ak-pattern p{font-size:14px;margin:0;max-width:none}
+.ak-journey{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px}
+.ak-col{background:var(--surface-card);border:1px solid var(--border);border-radius:14px;padding:26px}
+.ak-col h4{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 16px}
+.ak-col h4 span{color:var(--ink);font-family:var(--serif);font-size:22px;letter-spacing:0;text-transform:none;margin-left:6px}
+.ak-steps{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:8px}
+.ak-steps li{counter-increment:s;display:flex;gap:12px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:14.5px;color:var(--ink)}
+.ak-steps li::before{content:counter(s);flex:0 0 24px;height:24px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink-muted)}
+.ak-steps li.loop{background:#FFF4C2;border-color:#F0D66B}
+.ak-steps li.loop::after{content:'loop back';white-space:nowrap;margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8B6E00}
+.ak-steps li.hero{background:var(--accent-bg);border-color:var(--accent);font-weight:600}
+.ak-steps li.hero::before{background:var(--accent);border-color:var(--accent);color:#fff}
+.ak-col .foot{margin-top:14px;font-size:13px;color:var(--ink-faint)}
+.ak-options{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.ak-learn{margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;list-style:none;padding:0}
+.ak-learn li{display:flex;gap:10px;font-size:15px;color:var(--ink-muted);line-height:1.5}
+.ak-learn li::before{content:'→';color:var(--accent);flex-shrink:0}
+.ak-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.ak-flow .ak-fig img{aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.ak-flow .num{display:inline-block;font-family:'Source Code Pro',monospace;font-size:11px;font-weight:700;background:var(--ink);color:#fff;border-radius:4px;padding:3px 7px;margin-bottom:6px}
+.ak-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.ak-chip{border:1px solid var(--border);background:var(--surface-card);border-radius:999px;padding:9px 16px;font-size:14px;color:var(--ink)}
+.ak-chip b{color:var(--accent-green)}
+.ak-sub .im-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:#FFF8DB;color:#8B6E00;margin-bottom:10px}
+.ak-sub .im-how{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:13px;color:var(--ink-faint);line-height:1.5}
+.ak-sub .im-how b{color:var(--ink-muted);font-weight:700}
+.ak-quote{margin-top:40px;font-family:var(--serif);font-size:30px;line-height:1.25;color:var(--ink);max-width:760px;letter-spacing:-.01em}
+.ak-quote span{color:var(--accent)}
+@media (max-width:860px){.ak-stats{grid-template-columns:1fr 1fr}.ak-figs,.ak-journey,.ak-options,.ak-learn,.ak-flow,.ak-patterns{grid-template-columns:1fr}}
+</style>
+<div class="container">
+  <div class="eyebrow">Deep dive · API key journey</div>
+  <h2>Getting an API key shouldn't feel like a maze.</h2>
+  <p>A developer comes to the portal with one goal: try an API. To do that, they need a key. On the live site, that simple goal turned into a loop. After logging in, people lost track of where they were, clicked "Get API key" a second time, copied the key, then had to work out how to get back to the spec page to paste it.</p>
+
+  <div class="ak-stats">
+    <div class="ak-stat warn"><div class="n">43%</div><div class="l">Average task success on logging in and requesting an API key</div></div>
+    <div class="ak-stat"><div class="n">73.8<small>C</small></div><div class="l">System Usability Scale score. Usable, but far from effortless</div></div>
+    <div class="ak-stat"><div class="n">60</div><div class="l">NPS from 50 developers. They liked the portal, not the path to a key</div></div>
+    <div class="ak-stat warn"><div class="n">9</div><div class="l">Steps to get a key and paste it where it's needed</div></div>
+  </div>
+  <p class="ak-note">Baseline from usability testing on the live site.</p>
+
+  <div class="ak-figs">
+    <figure class="ak-fig"><img src="assets/api-key/live-boarding.png" alt="Live Merchant Boarding API page with a Get API Keys button"><figcaption><b>The key lived in the wrong place</b>"Get API Keys" sat on the product page, not on the spec page where developers actually paste it.</figcaption></figure>
+    <figure class="ak-fig"><img src="assets/api-key/live-cards.png" alt="Launchpad API cards on the live site"><figcaption><b>Too many clicks to a spec page</b>Every API card opened an overview first, so reaching a specific spec page took extra steps.</figcaption></figure>
+  </div>
+
+  <div class="ak-sub">
+    <div class="eyebrow">What developers told us</div>
+    <h3>Getting the key was half the job. Getting back was the hard part.</h3>
+    <div class="sticky-cluster">
+      <div class="cluster">
+        <div class="cluster-label">Finding the key</div>
+        <div class="sticky-grid">
+          <div class="sticky yellow">"Getting the API key should have been an option on the API specification page, but I had difficulty finding it."</div>
+          <div class="sticky yellow">"The little text link is not big enough and does not attract my attention."</div>
+          <div class="sticky yellow">"I was not able to find the sandbox area."</div>
+        </div>
+      </div>
+      <div class="cluster" style="margin-top:28px">
+        <div class="cluster-label">Finding the way back</div>
+        <div class="sticky-grid">
+          <div class="sticky pink">"It felt like I was going along a web of different pages to get the API key and to paste it."</div>
+          <div class="sticky pink">"After copying the API key, it's not intuitively clear to me how to return to the API specification page."</div>
+          <div class="sticky pink">"I used the back button of the browser to go to the API specs page."</div>
+          <div class="sticky blue">"Maybe have a split screen so you can copy and paste immediately."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ak-sub">
+    <div class="eyebrow">Benchmark</div>
+    <h3>How Google, Marqeta, Stripe, Adyen and Square handle it.</h3>
+    <p>The best portals treat getting a key as a short detour, not a new journey.</p>
+    <div class="ak-patterns">
+      <div class="ak-pattern"><div class="who">Google</div><b>Keep the developer's place</b><p>Login opens in a new tab, so the page you were on stays put.</p></div>
+      <div class="ak-pattern"><div class="who">Stripe</div><b>Credentials without the wait</b><p>Test credentials before you log in, and the API keys page opens in a new tab.</p></div>
+      <div class="ak-pattern"><div class="who">Adyen</div><b>Test and live, side by side</b><p>Separate modes at login and a toggle once you're in.</p></div>
+      <div class="ak-pattern"><div class="who">Square</div><b>A real developer dashboard</b><p>Developer and seller dashboards are separate, with a test application built in.</p></div>
+      <div class="ak-pattern"><div class="who">Marqeta</div><b>What to avoid</b><p>The processing email took 10 to 15 minutes to arrive.</p></div>
+      <div class="ak-pattern"><div class="who">Small helpers</div><b>Details that add up</b><p>Search across API keys, invite your team, favourites, and a live password checklist.</p></div>
+    </div>
+  </div>
+
+  <div class="ak-sub">
+    <div class="eyebrow">The journey</div>
+    <h3>From 9 steps with loops to 4 to 5 steps without them.</h3>
+    <div class="ak-journey">
+      <div class="ak-col">
+        <h4>Live site today <span>9 steps</span></h4>
+        <ol class="ak-steps">
+          <li>Land on the docs page</li>
+          <li>Go to the API spec page, try Get API key</li>
+          <li>Log in</li>
+          <li class="loop">Land back on the page they left</li>
+          <li class="loop">Click Get API key again</li>
+          <li>Land on the credentials page</li>
+          <li>Copy the API key</li>
+          <li class="loop">Find the way back to the spec page</li>
+          <li>Paste the key</li>
+        </ol>
+      </div>
+      <div class="ak-col">
+        <h4>Ideal future flow <span>4 to 5 steps</span></h4>
+        <ol class="ak-steps">
+          <li>Land on the docs page</li>
+          <li>Go to the API spec page, click Get API key</li>
+          <li>Log in, in a new tab</li>
+          <li class="hero">Back on the spec page, key already filled in</li>
+          <li>Ready to try the API</li>
+        </ol>
+        <p class="foot">Starting on the spec page, it's 4 steps. No copying, no hunting for the way back.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ak-sub">
+    <div class="eyebrow">Testing the MVP</div>
+    <h3>Two options, tested with developers.</h3>
+    <div class="ak-options">
+      <div class="round-card"><div class="round-badge">A</div><h3>Land on the dashboard</h3><p style="font-size:14px;margin:0">After login, go straight to the credentials dashboard, copy the key, and follow a link back to the spec page.</p></div>
+      <div class="round-card"><div class="round-badge">B</div><h3>Back to where you left off</h3><p style="font-size:14px;margin:0">After login, return to the page you started on and carry on from there.</p></div>
+    </div>
+    <div class="ak-figs">
+      <figure class="ak-fig"><img src="assets/api-key/chart-easiest.png" alt="Chart: which option was easiest to get an API key"><figcaption><b>Both worked</b>15 said both options were equally easy, 13 preferred B and 9 preferred A.</figcaption></figure>
+      <figure class="ak-fig"><img src="assets/api-key/chart-landing.png" alt="Chart: where people expect to land after login"><figcaption><b>Split on where to land</b>18 expected the dashboard after login, 16 the page they left.</figcaption></figure>
+    </div>
+    <ul class="ak-learn">
+      <li>The return path to the spec page was still the weak spot.</li>
+      <li>"Get API key" needed to be a real button, not a small text link.</li>
+      <li>The copy action needed to stand out more.</li>
+      <li>Two links on one API card sent people the wrong way.</li>
+      <li>People wanted a heading above the field where the key goes.</li>
+      <li>A simple step indicator would show where they are.</li>
+    </ul>
+  </div>
+
+  <div class="ak-sub">
+    <div class="eyebrow">The ideal flow</div>
+    <h3>Don't move the developer. Bring the key to them.</h3>
+    <div class="ak-flow">
+      <figure class="ak-fig"><img src="assets/api-key/future-login.png" alt="Login screen opening in a new tab"><figcaption><span class="num">STEP 3</span><b>Log in, in a new tab</b>The spec page stays exactly where the developer left it.</figcaption></figure>
+      <figure class="ak-fig"><img src="assets/api-key/future-autofill.png" alt="API spec page with the license key already filled in"><figcaption><span class="num">STEP 4</span><b>Key already filled in</b>Back on the spec page, the key is in place, with a "Change" option if needed.</figcaption></figure>
+      <figure class="ak-fig"><img src="assets/api-key/future-dashboard.png" alt="Future credentials dashboard listing every key"><figcaption><span class="num">ANYTIME</span><b>One place for every key</b>The credentials dashboard groups every key, with copy on each row.</figcaption></figure>
+    </div>
+    <div class="ak-chips">
+      <span class="ak-chip"><b>+</b> One API key per organisation</span>
+      <span class="ak-chip"><b>+</b> Search APIs on the credentials dashboard</span>
+      <span class="ak-chip"><b>+</b> Key generated at login</span>
+      <span class="ak-chip"><b>+</b> Test and live keys</span>
+      <span class="ak-chip"><b>+</b> "API keys" replaces "Get API key" once logged in</span>
+      <span class="ak-chip"><b>+</b> Key, then copy, then a link to where it goes</span>
+      <span class="ak-chip"><b>+</b> Sandbox inside the dashboard</span>
+    </div>
+  </div>
+
+  <div class="ak-sub">
+    <span class="im-tag">How I'd measure it</span>
+    <h3>Targets, not results.</h3>
+    <p>I couldn't run timed tests on the new flow, so these are the targets and methods I'd use to prove it worked.</p>
+    <div class="impact-grid">
+      <div class="impact-card"><div class="impact-stat"><span class="down">↓</span><span class="down">4–5</span></div><h3>Steps to a working key, from 9</h3><p>Remove every loop back between login, the dashboard and the spec page.</p><div class="im-how"><b>Measure:</b> pages passed from clicking "Get API key" to a first successful call.</div></div>
+      <div class="impact-card"><div class="impact-stat"><span class="up">↑</span><span class="up">43%</span></div><h3>Task success above today's baseline</h3><p>More developers get a key and use it without help.</p><div class="im-how"><b>Measure:</b> re-run the same login and API key tasks on the new flow.</div></div>
+      <div class="impact-card"><div class="impact-stat"><span class="up">↑</span><span class="up">73.8</span></div><h3>SUS above grade C</h3><p>Make the experience feel effortless, not just usable.</p><div class="im-how"><b>Measure:</b> the same SUS questionnaire, so scores line up.</div></div>
+      <div class="impact-card"><div class="impact-stat"><span class="up">≥</span><span class="up">60</span></div><h3>Keep NPS where it is</h3><p>Remove friction without losing what developers already liked.</p><div class="im-how"><b>Measure:</b> NPS survey with a similar group of developers.</div></div>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+<div class="cs-tabs-wrap" data-where="bottom"><div class="container">
+  <div class="cs-tabs-label">Continue with the other journey</div>
+  <div class="cs-tabs" role="tablist" aria-label="Journeys in this case study">
+    <button type="button" class="cs-tab" role="tab" data-tab="portal" aria-selected="true"><span class="t-n">Journey 1</span><span class="t-l">Unifying two portals</span></button>
+    <button type="button" class="cs-tab" role="tab" data-tab="api-key" aria-selected="false"><span class="t-n">Journey 2</span><span class="t-l">Getting an API key</span></button>
+  </div>
+</div></div>
 <!-- ── 2b. MY JOURNEY ── -->
 <section id="journey">
 <style>
@@ -1875,5 +2101,34 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 </script>
 
 <script src="/casestudy/portfolio-bar.js"></script>
+<script>
+/* Journey tabs: show one journey at a time; #api-key opens journey 2. */
+{
+  const panels=[...document.querySelectorAll('.cs-panel')];
+  const tabs=[...document.querySelectorAll('.cs-tab')];
+  const show=(name,scroll)=>{
+    panels.forEach(p=>{p.hidden=p.dataset.panel!==name});
+    tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.tab===name)));
+    window.dispatchEvent(new Event('resize'));
+    if(scroll){const top=document.querySelector('.cs-tabs-wrap[data-where="top"]');if(top)window.scrollTo({top:top.getBoundingClientRect().top+window.scrollY-120,behavior:'smooth'});}
+  };
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    show(t.dataset.tab,true);
+    history.replaceState(null,'',t.dataset.tab==='api-key'?'#api-key':location.pathname+location.search);
+  }));
+  const fromHash=()=>{
+    const id=location.hash.slice(1); if(!id) return;
+    const el=document.getElementById(id); const panel=el&&el.closest('.cs-panel');
+    if(panel&&panel.hidden){show(panel.dataset.panel,false);requestAnimationFrame(()=>el.scrollIntoView());}
+  };
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]'); if(!a) return;
+    const el=document.getElementById(a.getAttribute('href').slice(1)); const panel=el&&el.closest('.cs-panel');
+    if(panel&&panel.hidden) show(panel.dataset.panel,false);
+  },true);
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+}
+</script>
 </body>
 </html>
