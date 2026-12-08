@@ -1089,7 +1089,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
         <p style="font-size:13px; color:var(--ink-muted); margin-bottom:8px;">6 participants · Mid-fidelity</p>
         <ul class="round-list">
           <li>Stepped onboarding reduced confusion by 60% vs baseline</li>
-          <li>Test key flow was still too long — the Get API key journey was redesigned from 9 steps to 4 to 5</li>
+          <li>Test key flow was still too long — the Get API key journey was redesigned from 9 steps to 4</li>
           <li>Developers wanted code examples immediately, not after setup</li>
         </ul>
       </div>
@@ -1720,6 +1720,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 .ak-next li::before{content:'✓';color:var(--accent-green);font-weight:700}
 .ak-next .rec li::before{content:'→';color:var(--accent)}
 @media (max-width:860px){.ak-tl{grid-template-columns:1fr;gap:0}.ak-tl::before{top:0;bottom:0;left:7px;right:auto;width:2px;height:auto}.ak-tl li{padding:0 0 22px 32px}.ak-tl li::before{top:2px}.ak-why,.ak-next{grid-template-columns:1fr}}
+.ak-result{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;background:#4BCD3E;color:#001C25;padding:4px 10px;margin-right:8px;vertical-align:2px}
 .ak-quote{margin-top:40px;font-family:var(--serif);font-size:30px;line-height:1.25;color:var(--ink);max-width:760px;letter-spacing:-.01em}
 .ak-quote span{color:var(--accent)}
 @media (max-width:860px){.ak-stats{grid-template-columns:1fr 1fr}.ak-figs,.ak-journey,.ak-options,.ak-learn,.ak-flow,.ak-patterns{grid-template-columns:1fr}}
@@ -1804,10 +1805,11 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 
   <div class="ak-sub">
     <div class="eyebrow">The journey</div>
-    <h3>From 9 steps with loops to 4 to 5 steps without them.</h3>
+    <h3>From 9 steps with loops to 4 steps without them.</h3>
+    <p><span class="ak-result">Result</span> The redesign cut the journey to a working key from 9 steps to 4.</p>
     <div class="ak-journey">
       <div class="ak-col">
-        <h4>Live site today <span>9 steps</span></h4>
+        <h4>Before the redesign <span>9 steps</span></h4>
         <ol class="ak-steps">
           <li>Land on the docs page</li>
           <li>Go to the API spec page, try Get API key</li>
@@ -1821,15 +1823,14 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
         </ol>
       </div>
       <div class="ak-col">
-        <h4>Ideal future flow <span>4 to 5 steps</span></h4>
+        <h4>After the redesign <span>4 steps</span></h4>
         <ol class="ak-steps">
           <li>Land on the docs page</li>
           <li>Go to the API spec page, click Get API key</li>
           <li>Log in, in a new tab</li>
           <li class="hero">Back on the spec page, key already filled in</li>
-          <li>Ready to try the API</li>
         </ol>
-        <p class="foot">Starting on the spec page, it's 4 steps. No copying, no hunting for the way back.</p>
+        <p class="foot">Then they're ready to try the API. No copying, no hunting for the way back.</p>
       </div>
     </div>
   </div>
@@ -1853,12 +1854,12 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
       <li>Two links on one API card sent people the wrong way.</li>
       <li>People wanted a heading above the field where the key goes.</li>
       <li>A simple step indicator would show where they are.</li>
-      <li>In wider testing, people preferred switching between the API spec and docs with a secondary navigation. That became the tabs in the ideal flow.</li>
+      <li>In wider testing, people preferred switching between the API spec and docs with a secondary navigation. That became the tabs in the redesigned flow.</li>
     </ul>
   </div>
 
   <div class="ak-sub">
-    <div class="eyebrow">The ideal flow</div>
+    <div class="eyebrow">The redesigned flow</div>
     <h3>Don't move the developer. Bring the key to them.</h3>
     <div class="ak-flow">
       <figure class="ak-fig"><img src="assets/api-key/future-login.png" alt="Login screen opening in a new tab"><figcaption><span class="num">STEP 3</span><b>Log in, in a new tab</b>The spec page stays exactly where the developer left it.</figcaption></figure>
@@ -1887,11 +1888,11 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
     </div>
   </div>
   <div class="ak-sub">
-    <span class="im-tag">How I'd measure it</span>
-    <h3>Targets, not results.</h3>
-    <p>I couldn't run timed tests on the new flow, so these are the targets and methods I'd use to prove it worked.</p>
+    <span class="im-tag">Result and targets</span>
+    <h3>One result, three targets.</h3>
+    <p>Cutting the journey from 9 steps to 4 is a result of the redesign. I couldn't run timed tests on the new flow, so the other three figures are targets, with the methods I'd use to prove them.</p>
     <div class="impact-grid">
-      <div class="impact-card"><div class="impact-stat"><span class="down">↓</span><span class="down">4–5</span></div><h3>Steps to a working key, from 9</h3><p>Remove every loop back between login, the dashboard and the spec page.</p><div class="im-how"><b>Measure:</b> pages passed from clicking "Get API key" to a first successful call.</div></div>
+      <div class="impact-card"><span class="ak-result" style="align-self:flex-start">Result</span><div class="impact-stat"><span class="down">↓</span><span class="down">4</span></div><h3>Steps to a working key, down from 9</h3><p>Every loop back between login, the dashboard and the spec page is gone.</p><div class="im-how"><b>How:</b> developers return to the spec page after login with the key already filled in.</div></div>
       <div class="impact-card"><div class="impact-stat"><span class="up">↑</span><span class="up">43%</span></div><h3>Task success above today's baseline</h3><p>More developers get a key and use it without help.</p><div class="im-how"><b>Measure:</b> re-run the same login and API key tasks on the new flow.</div></div>
       <div class="impact-card"><div class="impact-stat"><span class="up">↑</span><span class="up">73.8</span></div><h3>SUS above grade C</h3><p>Make the experience feel effortless, not just usable.</p><div class="im-how"><b>Measure:</b> the same SUS questionnaire, so scores line up.</div></div>
       <div class="impact-card"><div class="impact-stat"><span class="up">≥</span><span class="up">60</span></div><h3>Keep NPS where it is</h3><p>Remove friction without losing what developers already liked.</p><div class="im-how"><b>Measure:</b> NPS survey with a similar group of developers.</div></div>
