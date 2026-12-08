@@ -670,16 +670,16 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 .cs-tabs-wrap + .cs-panel > section:first-child{border-top:1px solid var(--border)}
 .cs-tabs-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px}
 .cs-tabs{display:flex;flex-wrap:wrap;gap:10px}
-.cs-tab{appearance:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:44px;padding:12px 18px;border-radius:12px;border:1px solid var(--border);background:var(--surface-card);color:var(--ink);font:inherit;transition:border-color .15s,background .15s}
+.cs-tab{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 8px;border-radius:999px;border:1px solid var(--border);background:var(--surface-card);color:var(--ink);font:inherit;font-family:var(--pf-display,inherit);transition:border-color .15s,background .15s,color .15s}
 .cs-tab:hover{border-color:#C4CDD0}
 .cs-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.cs-tab .t-n{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
-.cs-tab .t-l{font-size:15.5px;font-weight:600}
+.cs-tab .t-n{display:grid;place-items:center;width:28px;height:28px;border-radius:999px;background:#F2F2EF;font-size:13px;font-weight:700;color:var(--ink-muted)}
+.cs-tab .t-l{font-size:15px;font-weight:600;white-space:nowrap}
 .cs-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.cs-tab[aria-selected="true"] .t-n{color:#4BCD3E}
+.cs-tab[aria-selected="true"] .t-n{background:#4BCD3E;color:#001C25}
 .cs-panel[hidden]{display:none}
 #api-key{scroll-margin-top:124px}
-@media (max-width:600px){.cs-tab{flex:1 1 100%}}
+@media (max-width:600px){.cs-tab .t-l{white-space:normal}}
 </style>
 </head>
 <body id="top">
@@ -755,8 +755,8 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 <div class="cs-tabs-wrap" data-where="top"><div class="container">
   <div class="cs-tabs-label">Journeys in this case study</div>
   <div class="cs-tabs" role="tablist" aria-label="Journeys in this case study">
-    <button type="button" class="cs-tab" role="tab" data-tab="portal" aria-selected="true" aria-controls="panel-portal"><span class="t-n">Journey 1</span><span class="t-l">Unifying two portals</span></button>
-    <button type="button" class="cs-tab" role="tab" data-tab="api-key" aria-selected="false" aria-controls="panel-api-key"><span class="t-n">Journey 2</span><span class="t-l">Getting an API key</span></button>
+    <button type="button" class="cs-tab" role="tab" data-tab="portal" aria-selected="true" aria-controls="panel-portal"><span class="t-n" aria-hidden="true">1</span><span class="t-l">Unifying two portals</span></button>
+    <button type="button" class="cs-tab" role="tab" data-tab="api-key" aria-selected="false" aria-controls="panel-api-key"><span class="t-n" aria-hidden="true">2</span><span class="t-l">Getting an API key</span></button>
   </div>
 </div></div>
 <div class="cs-panel" id="panel-portal" role="tabpanel" data-panel="portal">
@@ -1684,7 +1684,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 .ak-learn li::before{content:'→';color:var(--accent);flex-shrink:0}
 .ak-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
 .ak-flow .ak-fig img{aspect-ratio:16/10;object-fit:cover;object-position:top center}
-.ak-flow .num{display:inline-block;font-family:'Source Code Pro',monospace;font-size:11px;font-weight:700;background:var(--ink);color:#fff;border-radius:4px;padding:3px 7px;margin-bottom:6px}
+.ak-flow .num{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--ink);color:#fff;border-radius:999px;padding:4px 10px;margin-bottom:8px}
 .ak-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .ak-chip{border:1px solid var(--border);background:var(--surface-card);border-radius:999px;padding:9px 16px;font-size:14px;color:var(--ink)}
 .ak-chip b{color:var(--accent-green)}
@@ -1840,8 +1840,8 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 <div class="cs-tabs-wrap" data-where="bottom"><div class="container">
   <div class="cs-tabs-label">Continue with the other journey</div>
   <div class="cs-tabs" role="tablist" aria-label="Journeys in this case study">
-    <button type="button" class="cs-tab" role="tab" data-tab="portal" aria-selected="true"><span class="t-n">Journey 1</span><span class="t-l">Unifying two portals</span></button>
-    <button type="button" class="cs-tab" role="tab" data-tab="api-key" aria-selected="false"><span class="t-n">Journey 2</span><span class="t-l">Getting an API key</span></button>
+    <button type="button" class="cs-tab" role="tab" data-tab="portal" aria-selected="true"><span class="t-n" aria-hidden="true">1</span><span class="t-l">Unifying two portals</span></button>
+    <button type="button" class="cs-tab" role="tab" data-tab="api-key" aria-selected="false"><span class="t-n" aria-hidden="true">2</span><span class="t-l">Getting an API key</span></button>
   </div>
 </div></div>
 <!-- ── 2b. MY JOURNEY ── -->
