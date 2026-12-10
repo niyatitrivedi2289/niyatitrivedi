@@ -680,18 +680,7 @@ html.anim .reveal[data-d="4"] { transition-delay: .32s; }
 :where(a,button,input,textarea,select,summary,[tabindex]):focus-visible{outline:2px solid #2b6a00;outline-offset:3px;border-radius:4px}
 [data-theme="dark"] :where(a,button,[tabindex]):focus-visible{outline-color:#7CFF3A}
 
-/* ---- impact: hero strip + case study numbers ---- */
-.hA{grid-template-rows:repeat(3,minmax(150px,auto)) auto}
-.hA .imp{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0;background:transparent}
-.hA .imp:hover{transform:none}
-.imp-i{display:flex;flex-direction:column;gap:10px;background:#fcfcfa;border-radius:18px;padding:22px 24px;color:#141816;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
-.imp-i:hover{transform:translateY(-3px);background:#fff}
-.imp-i b{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,3.4vw,2.9rem);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.imp-i span{font-size:.9rem;line-height:1.4;color:#4a524d;max-width:30ch}
-.imp-i:first-child{background:#141816;color:#fff}.imp-i:first-child b{color:#7CFF3A}.imp-i:first-child span{color:#b9c2bc}
-@media (max-width:800px){.hA .imp{grid-template-columns:1fr 1fr}}
-@media (max-width:480px){.imp-i{padding:16px}.imp-i b{font-size:1.7rem}.imp-i span{font-size:.8rem}.case-badge span{font-size:.72rem}}
-
+/* ---- impact: case study numbers ---- */
 .case-badge{position:absolute;left:16px;bottom:16px;z-index:2;display:flex;align-items:baseline;gap:10px;max-width:calc(100% - 32px);padding:10px 16px 10px 14px;border-radius:14px;background:rgba(20,24,22,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;box-shadow:0 12px 30px -14px rgba(0,0,0,.5)}
 .case-badge b{font-family:var(--font-display);font-weight:600;font-size:clamp(1.3rem,2vw,1.7rem);letter-spacing:-.03em;color:#7CFF3A;white-space:nowrap;line-height:1}
 .case-badge span{font-size:.8rem;line-height:1.3;color:#e5e9e6}
