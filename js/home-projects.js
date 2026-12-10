@@ -17,13 +17,19 @@
     grid.innerHTML = P.filter(function (p) { return p.kind === 'featured'; }).map(function (p) {
       var meta = (p.meta || []).map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('');
       if (p.live) meta += '<span class="cm-live"><i></i>' + esc(p.live) + '</span>';
+      var imp = (p.impact || []).slice(0, 2);
+      var badge = imp.length ? '<span class="case-badge" aria-hidden="true"><b>' + esc(imp[0].n) + '</b><span>' + esc(imp[0].l) + '</span></span>' : '';
+      var stats = imp.length ? '<dl class="case-stats">' + imp.map(function (m) {
+        return '<div><dt>' + esc(m.n) + '</dt><dd>' + esc(m.l) + '</dd></div>';
+      }).join('') + '</dl>' : '';
       var delay = d ? ' data-d="' + d + '"' : '';
       d = (d + 1) % 3;
       return '<a class="case case--' + esc(p.size || 'md') + ' reveal"' + delay + ' href="' + href(p) + '" data-screen-label="Case: ' + esc(p.title) + '">' +
-        '<div class="case-media case-media--full"><img src="' + esc(p.tile) + '" alt="' + esc(p.alt || p.title) + '" /></div>' +
+        '<div class="case-media case-media--full"><img src="' + esc(p.tile) + '" alt="' + esc(p.alt || p.title) + '" />' + badge + '</div>' +
         '<div class="case-foot"><div>' +
           '<div class="ct-title">' + esc(p.title) + '</div>' +
           '<div class="ct-metric">' + esc(p.summary) + '</div>' +
+          stats +
           '<div class="case-meta">' + meta + '</div>' +
           (p.aside ? '<p class="case-aside">' + esc(p.aside) + '</p>' : '') +
         '</div><span class="case-arrow">' + ARROW + '</span></div></a>';

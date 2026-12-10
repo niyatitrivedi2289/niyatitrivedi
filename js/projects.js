@@ -21,6 +21,10 @@
      tile     card image (featured only)
      alt      description of the card image (featured only)
      size     card width: "lg" or "md" (half width) or "full" (featured only)
+     impact   optional headline numbers (featured only). Up to 2 of
+              { n: '9 → 4', l: 'steps to a working API key' }.
+              The first one is also shown on the card image.
+              Only use numbers that are in the case study itself.
      logo     small logo (short only)
      tag      e.g. "POC" or "Concept" (short only)
      year     e.g. "2018" (short only)
@@ -33,6 +37,10 @@ window.PORTFOLIO_PROJECTS = [
     meta: ['Client work', '2019—2023', 'Lead designer'],
     live: '5 live screens',
     aside: 'The project I spent longest on, and learned the most from.',
+    impact: [
+      { n: '9 → 4', l: 'steps to a working API key' },
+      { n: '52 → 74', l: 'SUS score across three rounds of testing' }
+    ],
     tile: '/uploads/tile-fis-devex.png',
     alt: 'DevEx — redesign of legacy developer portals for Worldpay + FIS'
   },
@@ -52,6 +60,10 @@ window.PORTFOLIO_PROJECTS = [
     meta: ['Client work', 'Ericsson', 'Visual designer'],
     live: '7 screen journeys',
     aside: 'Designing for rooftops, bad light and no signal.',
+    impact: [
+      { n: '90.6', l: 'SUS score, against a target of 85' },
+      { n: '5 of 6', l: 'features at or above the usability target' }
+    ],
     tile: '/uploads/tile-ar.png',
     alt: 'AR Field Service Assistant — technician using the AR app on a telecom cabinet'
   },
@@ -61,6 +73,10 @@ window.PORTFOLIO_PROJECTS = [
     summary: 'Retail internet banking for the National Bank of Abu Dhabi, across desktop, tablet and mobile',
     meta: ['Client work', 'Backbase', '2015', 'UX/UI & visual design'],
     aside: 'A historical project — no longer live.',
+    impact: [
+      { n: '195K', l: 'registered customers on the banking channel I redesigned (2015)' },
+      { n: '6', l: 'design iterations, desktop to mobile' }
+    ],
     tile: '/uploads/tile-nbad.png',
     alt: 'NBAD internet banking on desktop, tablet and mobile'
   },
