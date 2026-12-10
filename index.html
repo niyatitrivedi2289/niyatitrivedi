@@ -85,69 +85,8 @@
         <p class="lead reveal" data-d="1" style="max-width:360px;color:var(--muted)">Long-form case studies covering the problem, the process and the decisions behind the final design.</p>
       </div>
 
-      <div class="bento zig">
-        <!-- FIS Developer (large) -->
-        <a class="case case--lg reveal" href="casestudy/fis/index.html" target="_blank" rel="noopener" data-screen-label="Case: FIS Developer">
-          <div class="case-media case-media--full">
-            <img src="uploads/tile-fis-devex.png" alt="DevEx — redesign of legacy developer portals for Worldpay + FIS" />
-          </div>
-          <div class="case-foot">
-            <div>
-              <div class="ct-title">FIS Developer Experience</div>
-              <div class="ct-metric">Merging two developer portals, and a dozen products, into one platform</div>
-              <div class="case-meta"><span>Client work</span><span>2019—2023</span><span>Lead designer</span><span class="cm-live"><i></i>5 live screens</span></div>
-              <p class="case-aside">The project I spent longest on, and learned the most from.</p>
-            </div>
-            <span class="case-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          </div>
-        </a>
-
-        <!-- Health Mobile App (md) -->
-        <a class="case case--md reveal" data-d="1" href="casestudy/health/index.html" target="_blank" rel="noopener" data-screen-label="Case: Health Mobile App">
-          <div class="case-media case-media--full">
-            <img src="uploads/tile-health.png" alt="Cardionexion — reimagining @-HEALTH's cardiac-monitoring app" />
-          </div>
-          <div class="case-foot">
-            <div>
-              <div class="ct-title">CardioNexion</div>
-              <div class="ct-metric">A 2017 cardiac-monitoring product, reimagined for how patients actually live</div>
-              <div class="case-meta"><span>Concept study</span><span>Healthcare</span><span>Self-directed</span></div>
-              <p class="case-aside">I worked on the 2017 original. This is what I'd do with it now.</p>
-            </div>
-            <span class="case-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          </div>
-        </a>
-        <!-- AR Field Service (full) -->
-        <a class="case case--full reveal" data-d="2" href="casestudy/ar/index.html" target="_blank" rel="noopener" data-screen-label="Case: AR Field Service">
-          <div class="case-media case-media--full">
-            <img src="uploads/tile-ar.png" alt="AR Field Service Assistant — technician using the AR app on a telecom cabinet" />
-          </div>
-          <div class="case-foot">
-            <div>
-              <div class="ct-title">AR Field Service Assistant</div>
-              <div class="ct-metric">A web CMS and Android AR app that show telecom technicians exactly which port to connect</div>
-              <div class="case-meta"><span>Client work</span><span>Ericsson</span><span>Visual designer</span><span class="cm-live"><i></i>7 screen journeys</span></div>
-              <p class="case-aside">Designing for rooftops, bad light and no signal.</p>
-            </div>
-            <span class="case-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          </div>
-        </a>
-        <!-- NBAD (full) -->
-        <a class="case case--full reveal" href="casestudy/nbad/index.html" target="_blank" rel="noopener" data-screen-label="Case: NBAD">
-          <div class="case-media case-media--full">
-            <img src="uploads/tile-nbad.png" alt="NBAD internet banking on desktop, tablet and mobile" />
-          </div>
-          <div class="case-foot">
-            <div>
-              <div class="ct-title">NBAD Internet Banking</div>
-              <div class="ct-metric">Retail internet banking for the National Bank of Abu Dhabi, across desktop, tablet and mobile</div>
-              <div class="case-meta"><span>Client work</span><span>Backbase</span><span>2015</span><span>UX/UI &amp; visual design</span></div>
-              <p class="case-aside">A historical project — no longer live.</p>
-            </div>
-            <span class="case-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          </div>
-        </a>
-      </div>
+      <!-- Cards are built from /js/projects.js (kind: "featured"). Edit that file, not this. -->
+      <div class="bento zig" id="workGrid"></div>
     </div>
   </section>
 
@@ -157,6 +96,7 @@
       <div><span class="eyebrow">Side projects</span><h3>Short projects &amp; proofs of concept</h3></div>
       <p>Click any one for a short write-up.</p>
     </div>
+    <!-- Cards are built from /js/projects.js (kind: "short"). -->
     <div class="pmq"><div class="pmq-track" id="pocMq"></div></div>
   </section>
 
@@ -271,21 +211,12 @@
   </div>
 </footer>
 
+<script src="/js/projects.js"></script>
+<script src="/js/home-projects.js"></script>
 <script src="lib/image-slot.js"></script>
 <script src="js/main.js"></script>
 <script>(function(){var f=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});function t(){var s=f.format(new Date());document.querySelectorAll('.js-ldn-time').forEach(function(e){e.textContent=s;});}t();setInterval(t,30000);})();</script>
 
-<script>
-/* POC marquee — edit this list */
-(()=>{const P=[
-{t:'Tesco Pay',tag:'Concept',y:'2018',img:'uploads/logo-tesco.png',s:'casestudy/tesco/assets/ui-preview.png',href:'casestudy/tesco/index.html'},
-{t:'Bank of the West — iPad onboarding',tag:'POC',y:'2026',img:'uploads/logo-botw.png',s:'casestudy/botw/uploads/0.png',href:'casestudy/botw/index.html'},
-{t:'RBC Express Mobile',tag:'POC',y:'2016',img:'uploads/logo-rbc.webp',s:'casestudy/rbc/uploads/pasted-1790520216337-0.png',href:'casestudy/rbc/index.html'}];
-const el=document.getElementById('pocMq');if(!el)return;
-const one=P.map(p=>`<a class="pmc" href="${p.href}" target="_blank" rel="noopener"><span class="pmc-logo"><img src="${p.img}" alt="" /></span><span class="pmc-txt"><b>${p.t}</b><small>${p.tag} · ${p.y}</small></span><span class="pmc-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>`).join('');
-const moving=P.length>4;el.closest('.poc-mq').classList.toggle('is-static',!moving);el.innerHTML=moving?one+one+one+one:one;if(moving)el.querySelectorAll('.pmc').forEach((a,i)=>{if(i>=P.length)a.setAttribute('aria-hidden','true'),a.tabIndex=-1});
-})();
-</script>
 <script src="js/hero-fx.js"></script>
 <script src="js/scroll-fx.js"></script>
 <script src="js/toolkit.js"></script>

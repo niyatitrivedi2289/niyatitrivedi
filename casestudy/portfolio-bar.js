@@ -1,11 +1,23 @@
-/* Shared portfolio nav bar — injected on case-study pages */
+/* Shared portfolio chrome for every case-study page.
+   Adds the top nav bar, the closing note, Previous / Next case study links and the footer.
+
+   Each case study needs just this one line before </body>:
+     <script src="/casestudy/portfolio-bar.js"></script>
+
+   Optional attributes on that line:
+     data-cs="tesco"      which project this page is (defaults to the folder name in the address)
+     data-note="..."      replaces the closing "note from Niyati" text on this page
+     data-next="off"      hides Previous / Next on this page (e.g. for prototype screens)
+
+   The project order and titles for Previous / Next come from /js/projects.js. */
 (function () {
   var s = document.currentScript;
-  var HOME = (s && s.getAttribute('data-home')) || '../../index.html';
-  var RESUME = (s && s.getAttribute('data-resume')) || '../../uploads/Niyati-Trivedi-Resume.pdf';
+  var HOME = (s && s.getAttribute('data-home')) || '/';
+  var RESUME = (s && s.getAttribute('data-resume')) || '/uploads/Niyati-Trivedi-Resume.pdf';
   var LINKS = [['work','Work'],['experience','Experience'],['skills','Skills'],['about','About'],['contact','Contact']];
 
-  var CS = s && s.getAttribute('data-cs');
+  var m = location.pathname.match(/\/casestudy\/([^\/]+)\//);
+  var CS = (s && s.getAttribute('data-cs')) || (m && m[1]);
   if (CS && document.body) document.body.setAttribute('data-cs', CS);
   var frame = document.createElement('link');
   frame.rel = 'stylesheet';
@@ -53,7 +65,7 @@
   '</div>';
   (document.body || document.documentElement).appendChild(el);
 
-  var BASE = HOME.replace(/[^\/]*$/, '');
+  var BASE = '/';
   var sc = document.createElement('style');
   sc.textContent = ".pfnote{padding:clamp(48px,7vw,88px) clamp(20px,4vw,48px);background:#fcfcfa;border-top:1px solid rgba(20,24,22,.09);font-family:'General Sans','Inter Tight',system-ui,sans-serif;color:#141816}" +
     ".pfnote-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:72px 1fr;gap:22px;align-items:start}" +
@@ -78,10 +90,48 @@
   foot.innerHTML = '<div class="pffoot-in"><a class="pffoot-brand" href="' + HOME + '"><svg viewBox="0 0 48 76" fill="currentColor" aria-hidden="true"><circle cx="36" cy="13" r="12"/><circle cx="36" cy="38" r="12"/><circle cx="12" cy="38" r="12"/><circle cx="12" cy="63" r="12"/></svg>Niyati Trivedi</a>' +
     '<p>Designed and built by me in London \u00b7 Set in General Sans &amp; Switzer \u00b7 Last updated September 2026</p>' +
     '<a class="pffoot-up" href="#top">Back to top<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></span></a></div>';
+  /* Previous / Next case study, built from /js/projects.js */
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function buildNext() {
+    var P = window.PORTFOLIO_PROJECTS || [];
+    var i = -1;
+    for (var k = 0; k < P.length; k++) if (P[k].slug === CS) i = k;
+    if (i < 0 || P.length < 2) return null;
+    var prev = P[(i - 1 + P.length) % P.length], next = P[(i + 1) % P.length];
+    function card(p, dir) {
+      var kicker = dir === 'prev' ? 'Previous case study' : 'Next case study';
+      var arrow = dir === 'prev' ? 'M19 12H5m0 0 6-6m-6 6 6 6' : 'M5 12h14m0 0-6-6m6 6-6 6';
+      return '<a class="pfnext-' + dir + '" href="/casestudy/' + esc(p.slug) + '/">' +
+        '<span class="pfnext-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18"><path d="' + arrow + '"/></svg></span>' +
+        '<span class="pfnext-txt"><span class="pfnext-k">' + kicker + '</span><span class="pfnext-t">' + esc(p.title) + '</span>' +
+        (p.summary ? '<span class="pfnext-d">' + esc(p.summary) + '</span>' : '') + '</span></a>';
+    }
+    /* a <div> rather than <nav>, so page styles aimed at the page's own nav bar don't move it */
+    var nav = document.createElement('div');
+    nav.className = 'pfnext';
+    nav.setAttribute('role', 'navigation');
+    nav.setAttribute('aria-label', 'More case studies');
+    nav.innerHTML = '<div class="pfnext-in">' + card(prev, 'prev') + card(next, 'next') + '</div>';
+    return nav;
+  }
+  var wantNext = CS && !(s && s.getAttribute('data-next') === 'off');
   function place() {
-    var nx = document.querySelector('.nextcase, .hx-next');
-    if (nx) nx.parentNode.insertBefore(note, nx); else document.body.appendChild(note);
+    document.body.appendChild(note);
+    var nx = wantNext && buildNext();
+    if (nx) document.body.appendChild(nx);
     document.body.appendChild(foot);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
+  function ready() {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
+  }
+  if (wantNext && !window.PORTFOLIO_PROJECTS) {
+    var ps = document.createElement('script');
+    ps.src = '/js/projects.js';
+    ps.onload = ps.onerror = ready;
+    document.head.appendChild(ps);
+  } else ready();
 })();
