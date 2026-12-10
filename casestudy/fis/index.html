@@ -665,6 +665,21 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 *::-webkit-scrollbar-thumb{background:rgba(160,180,190,.28);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
 *::-webkit-scrollbar-thumb:hover{background:rgba(160,180,190,.5);background-clip:padding-box}
 *::-webkit-scrollbar-button{display:none;width:0;height:0}
+
+.cs-tabs-wrap{padding:28px 0;border-top:1px solid var(--border);background:var(--surface)}
+.cs-tabs-wrap + .cs-panel > section:first-child{border-top:1px solid var(--border)}
+.cs-tabs-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px}
+.cs-tabs{display:flex;flex-wrap:wrap;gap:10px}
+.cs-tab{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 8px;border-radius:999px;border:1px solid var(--border);background:var(--surface-card);color:var(--ink);font:inherit;font-family:var(--pf-display,inherit);transition:border-color .15s,background .15s,color .15s}
+.cs-tab:hover{border-color:#C4CDD0}
+.cs-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cs-tab .t-n{display:grid;place-items:center;width:28px;height:28px;border-radius:999px;background:#F2F2EF;font-size:13px;font-weight:700;color:var(--ink-muted)}
+.cs-tab .t-l{font-size:15px;font-weight:600;white-space:nowrap}
+.cs-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cs-tab[aria-selected="true"] .t-n{background:#4BCD3E;color:#001C25}
+.cs-panel[hidden]{display:none}
+#api-key{scroll-margin-top:124px}
+@media (max-width:600px){.cs-tab .t-l{white-space:normal}}
 </style>
 </head>
 <body id="top">
@@ -737,6 +752,14 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
   </div>
 </section>
 
+<div class="cs-tabs-wrap" data-where="top"><div class="container">
+  <div class="cs-tabs-label">Journeys in this case study</div>
+  <div class="cs-tabs" role="tablist" aria-label="Journeys in this case study">
+    <button type="button" class="cs-tab" role="tab" data-tab="portal" aria-selected="true" aria-controls="panel-portal"><span class="t-n" aria-hidden="true">1</span><span class="t-l">Unifying two portals</span></button>
+    <button type="button" class="cs-tab" role="tab" data-tab="api-key" aria-selected="false" aria-controls="panel-api-key"><span class="t-n" aria-hidden="true">2</span><span class="t-l">Getting an API key</span></button>
+  </div>
+</div></div>
+<div class="cs-panel" id="panel-portal" role="tabpanel" data-panel="portal">
 <!-- ── 2. OVERVIEW ── -->
 <section id="overview">
   <div class="container">
@@ -1066,7 +1089,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
         <p style="font-size:13px; color:var(--ink-muted); margin-bottom:8px;">6 participants · Mid-fidelity</p>
         <ul class="round-list">
           <li>Stepped onboarding reduced confusion by 60% vs baseline</li>
-          <li>Test key flow was still too long — reduced to 3 steps</li>
+          <li>Test key flow was still too long — the Get API key journey was redesigned from 9 steps to 4</li>
           <li>Developers wanted code examples immediately, not after setup</li>
         </ul>
       </div>
@@ -1273,6 +1296,11 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 .sd-link{margin-top:auto;font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none;display:inline-flex;gap:6px}
 .sd-link:hover{color:var(--ink)}
 .sd-live{display:block;font-size:12.5px;color:var(--ink-faint);line-height:1.45}
+.sd-test{border-top:1px solid var(--border);padding-top:14px}
+.sd-test label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:8px}
+.sd-test ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.sd-test li{display:flex;gap:10px;font-size:13.5px;line-height:1.5;color:var(--ink-muted)}
+.sd-test li::before{content:'→';color:var(--accent);flex-shrink:0}
 .m-card{width:100%;max-width:300px;background:#0E2832;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:16px}
 .m-card b{display:block;color:#fff;font-size:15px}
 .m-card i{display:block;font-style:normal;color:#8A9499;font-size:12px;margin:4px 0 14px}
@@ -1332,6 +1360,11 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 <div class="sd-demo" aria-hidden="true"><div class="m-find"><div class="m-step d"><em>✓</em>Size of business</div><div class="m-step c"><em>2</em>Business location<span class="ct">9 APIs</span></div><div class="m-step"><em>3</em>Type of API</div><div class="m-step"><em>4</em>Features</div></div></div>
 <div class="sd-body"><div class="sd-top"><span class="sd-n">04</span><h3>Solution finder</h3></div>
 <div class="sd-rows"><div><label>Before</label><p>New developers had to know Worldpay's product names to find anything — the most common reason they contacted sales.</p></div><div><label>Impact</label><p>Five plain-language questions match a business to ranked APIs. It became a highlight of the portal and still lives on docs.worldpay.com today.</p></div></div>
+<div class="sd-test"><label>What research and testing showed</label><ul>
+<li>Visitors came from very different businesses: 27% ISOs, 18% ISVs, 9% merchants and 27% other, including health and government. 85% weren't Worldpay customers yet. So the finder starts with the business, not product names.</li>
+<li>In 2021 usability tests, people liked the business-type question at the start and found the progress tracker helpful. The main complaint was too many questions.</li>
+<li>Later design tests confirmed it: people liked the finder and the business-type selector.</li>
+</ul></div>
 <a class="sd-link" href="/casestudy/fis/landing.html#api-finder">Try the solution finder →</a></div>
 </article>
 <article class="sd-card wide">
@@ -1618,6 +1651,366 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
   </div>
 </section>
 
+</div>
+<div class="cs-panel" id="panel-api-key" role="tabpanel" data-panel="api-key" hidden>
+<!-- ── API KEY JOURNEY (deep dive) ── -->
+<section id="api-key">
+<style>
+.ak-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.ak-stat{background:var(--surface-card);border:1px solid var(--border);border-radius:14px;padding:24px}
+.ak-stat .n{font-family:var(--serif);font-size:44px;line-height:1;color:var(--ink);font-weight:600}
+.ak-stat .n small{font-size:20px;color:var(--ink-muted);font-weight:600;margin-left:4px}
+.ak-stat .l{margin-top:10px;font-size:14px;color:var(--ink-muted);line-height:1.45}
+.ak-stat.warn .n{color:#B23A2E}
+.ak-note{margin-top:14px;font-size:13px;color:var(--ink-faint)}
+.ak-figs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
+.ak-figs.one{grid-template-columns:1fr}
+.ak-fig{margin:0;background:var(--surface-card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.ak-fig img{display:block;width:100%;height:auto;border-bottom:1px solid var(--border);background:#F1F4F5}
+.ak-fig figcaption{padding:14px 18px;font-size:13px;color:var(--ink-muted);line-height:1.5}
+.ak-fig figcaption b{color:var(--ink);display:block;font-size:14px;margin-bottom:2px}
+.ak-sub{margin-top:72px}
+.ak-sub h3{font-family:var(--serif);font-size:26px;line-height:1.2;color:var(--ink);margin:10px 0 12px;letter-spacing:-.01em}
+.ak-patterns{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.ak-pattern{background:var(--surface-card);border:1px solid var(--border);border-radius:14px;padding:22px}
+.ak-pattern .who{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.ak-pattern b{display:block;margin:8px 0 6px;color:var(--ink);font-size:15.5px}
+.ak-pattern p{font-size:14px;margin:0;max-width:none}
+.ak-journey{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px}
+.ak-col{background:var(--surface-card);border:1px solid var(--border);border-radius:14px;padding:26px}
+.ak-col h4{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 16px}
+.ak-col h4 span{color:var(--ink);font-family:var(--serif);font-size:22px;letter-spacing:0;text-transform:none;margin-left:6px}
+.ak-steps{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:8px}
+.ak-steps li{counter-increment:s;display:flex;gap:12px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:14.5px;color:var(--ink)}
+.ak-steps li::before{content:counter(s);flex:0 0 24px;height:24px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink-muted)}
+.ak-steps li.loop{background:#FFF4C2;border-color:#F0D66B}
+.ak-steps li.loop::after{content:'loop back';white-space:nowrap;margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8B6E00}
+.ak-steps li.hero{background:var(--accent-bg);border-color:var(--accent);font-weight:600}
+.ak-steps li.hero::before{background:var(--accent);border-color:var(--accent);color:#fff}
+.ak-col .foot{margin-top:14px;font-size:13px;color:var(--ink-faint)}
+.ak-options{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.ak-learn{margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;list-style:none;padding:0}
+.ak-learn li{display:flex;gap:10px;font-size:15px;color:var(--ink-muted);line-height:1.5}
+.ak-learn li::before{content:'→';color:var(--accent);flex-shrink:0}
+.ak-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.ak-flow .ak-fig img{aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.ak-flow .num{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--ink);color:#fff;border-radius:999px;padding:4px 10px;margin-bottom:8px}
+.ak-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.ak-chip{border:1px solid var(--border);background:var(--surface-card);border-radius:999px;padding:9px 16px;font-size:14px;color:var(--ink)}
+.ak-chip b{color:var(--accent-green)}
+.ak-sub .im-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:#FFF8DB;color:#8B6E00;margin-bottom:10px}
+.ak-sub .im-how{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:13px;color:var(--ink-faint);line-height:1.5}
+.ak-sub .im-how b{color:var(--ink-muted);font-weight:700}
+.ak-tl{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.ak-tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--border)}
+.ak-tl li{position:relative;padding-top:40px}
+.ak-tl li::before{content:"";position:absolute;top:8px;left:0;width:16px;height:16px;border-radius:999px;background:var(--surface-card);border:2px solid var(--ink-faint)}
+.ak-tl li.key::before{background:#4BCD3E;border-color:#4BCD3E}
+.ak-tl .when{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;background:#F2F2EF;color:var(--ink-muted);padding:3px 10px;margin-bottom:8px}
+.ak-tl b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.ak-tl p{font-size:14px;margin:0;max-width:none}
+.ak-why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.ak-why .ak-stat .n{font-size:36px}
+.ak-big-quote{margin-top:20px;border-left:3px solid #4BCD3E;padding:6px 0 6px 20px;font-family:var(--serif);font-size:22px;line-height:1.35;color:var(--ink)}
+.ak-big-quote span{display:block;margin-top:8px;font-family:var(--sans);font-size:13px;color:var(--ink-faint)}
+.ak-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.ak-next ul{list-style:none;margin:12px 0 0;padding:0}
+.ak-next li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:15px;color:var(--ink)}
+.ak-next li:last-child{border-bottom:0}
+.ak-next li::before{content:'✓';color:var(--accent-green);font-weight:700}
+.ak-next .rec li::before{content:'→';color:var(--accent)}
+@media (max-width:860px){.ak-tl{grid-template-columns:1fr;gap:0}.ak-tl::before{top:0;bottom:0;left:7px;right:auto;width:2px;height:auto}.ak-tl li{padding:0 0 22px 32px}.ak-tl li::before{top:2px}.ak-why,.ak-next{grid-template-columns:1fr}}
+.ak-result{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;background:#4BCD3E;color:#001C25;padding:4px 10px;margin-right:8px;vertical-align:2px}
+.ak-ctx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.ak-ctx-card{background:var(--surface-card);border:1px solid var(--border);border-radius:14px;padding:22px}
+.ak-ctx-card p{font-size:15px;margin:10px 0 0;max-width:none}
+.ak-ctx-tag{display:inline-block;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;background:#F2F2EF;color:var(--ink)}
+.ak-ctx-tag.bad{background:#FFF4C2;color:#7A5C00}
+.ak-sp-bar{margin-top:24px}
+.ak-pill{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-weight:600;font-size:15px;font-family:var(--pf-display,inherit)}
+.ak-pill .dot{width:10px;height:10px;border-radius:999px;background:#4BCD3E}
+.ak-pill[aria-pressed="false"]{background:var(--surface-card);color:var(--ink);border-color:var(--border)}
+.ak-pill[aria-pressed="false"] .dot{background:var(--ink-faint)}
+.ak-pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ak-sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px;align-items:start}
+.ak-sp{margin:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface-card)}
+.ak-sp-shot{position:relative;overflow:hidden;background:#01202A}
+.ak-sp-shot img{display:block;width:100%;height:auto}
+.ak-sp-box{position:absolute;border:3px solid #F2B705;border-radius:8px;box-shadow:0 0 0 9999px rgba(0,10,14,.62);transition:box-shadow .35s,border-color .35s}
+.ak-sp-box.good{border-color:#4BCD3E}
+.ak-sp-grid.off .ak-sp-box{box-shadow:0 0 0 9999px rgba(0,10,14,0);border-color:transparent}
+.ak-sp figcaption{padding:14px 18px;font-size:14px;color:var(--ink-muted);line-height:1.5}
+.ak-sp figcaption b{display:block;color:var(--ink);font-size:16px;margin:6px 0 2px}
+.ak-sp-tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.ak-sp-tag.bad{background:#FFF4C2;color:#7A5C00}.ak-sp-tag.good{background:#4BCD3E;color:#001C25}
+@media (max-width:860px){.ak-ctx,.ak-sp-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ak-sp-box{transition:none}}
+/* Journey race */
+.ak-race-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.ak-race-count{font-size:14px;color:var(--ink-muted)}
+.ak-steps li{transition:background .25s,border-color .25s,transform .25s,color .25s}
+.ak-steps li.on{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateX(6px)}
+.ak-steps li.on::before{background:#4BCD3E;border-color:#4BCD3E;color:#001C25}
+.ak-steps li.loop.on{background:#FFE58A;border-color:#E0B800;color:var(--ink)}
+.ak-steps li.on::after{color:#8B6E00}
+.ak-race-done{display:inline-block;margin-top:12px;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;background:#4BCD3E;color:#001C25;opacity:0;transition:opacity .3s}
+.ak-race-done.show{opacity:1}
+/* Poll */
+.ak-poll{background:var(--surface-card);border:1px solid var(--border);border-radius:14px;padding:22px}
+.ak-poll .q{font-weight:700;color:var(--ink);font-size:16px;margin:8px 0 14px}
+.ak-poll-opts{display:flex;flex-wrap:wrap;gap:8px}
+.ak-poll-opts .ak-pill{min-height:40px;padding:0 16px;font-size:14px;background:var(--surface-card);color:var(--ink);border-color:var(--border)}
+.ak-poll-opts .ak-pill[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ak-bars{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.ak-bars[hidden]{display:none}
+.ak-bar{display:grid;grid-template-columns:minmax(0,11em) 1fr 2.5em;gap:10px;align-items:center;font-size:14px;color:var(--ink)}
+.ak-track{height:12px;border-radius:999px;background:#F2F2EF;overflow:hidden}
+.ak-fill{height:100%;width:0;border-radius:999px;background:#B9C1C4;transition:width .8s ease}
+.ak-bar.mine .ak-fill{background:#4BCD3E}.ak-bar.mine span:first-child{font-weight:700}
+.ak-bar .n{text-align:right;font-variant-numeric:tabular-nums}
+.ak-poll .ak-note{margin-top:14px}
+/* Hotspots */
+.ak-hs{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:28px}
+.ak-hs-shot{position:relative;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#01202A}
+.ak-hs-shot img{display:block;width:100%;height:auto}
+.ak-pin{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;padding:0;border-radius:999px;border:2px solid #fff;background:#4BCD3E;color:#001C25;font:700 14px/1 var(--sans,inherit);cursor:pointer;box-shadow:0 0 0 0 rgba(75,205,62,.6);animation:akPulse 2s infinite}
+.ak-pin[aria-pressed="true"]{background:#fff;animation:none}
+.ak-pin:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes akPulse{70%{box-shadow:0 0 0 10px rgba(75,205,62,0)}100%{box-shadow:0 0 0 0 rgba(75,205,62,0)}}
+.ak-hs-panel{background:var(--surface-card);border:1px solid var(--border);border-radius:14px;padding:22px;min-height:170px}
+.ak-hs-panel b{display:block;font-size:17px;color:var(--ink);margin:10px 0 6px}
+.ak-hs-panel p{font-size:15px;margin:0;max-width:none}
+.ak-flow.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Quote wall builds on scroll */
+.ak-reveal .sticky{opacity:0;transform:translateY(14px) rotate(var(--r,0deg));transition:opacity .45s ease,transform .45s ease}
+.ak-reveal .sticky.in{opacity:1;transform:rotate(var(--r,0deg))}
+@media (max-width:860px){.ak-hs,.ak-flow.two{grid-template-columns:1fr}.ak-bar{grid-template-columns:minmax(0,8em) 1fr 2.2em}}
+@media (prefers-reduced-motion:reduce){.ak-steps li,.ak-fill,.ak-race-done,.ak-reveal .sticky{transition:none}.ak-pin{animation:none}}
+.ak-quote{margin-top:40px;font-family:var(--serif);font-size:30px;line-height:1.25;color:var(--ink);max-width:760px;letter-spacing:-.01em}
+.ak-quote span{color:var(--accent)}
+@media (max-width:860px){.ak-stats{grid-template-columns:1fr 1fr}.ak-figs,.ak-journey,.ak-options,.ak-learn,.ak-flow,.ak-patterns{grid-template-columns:1fr}}
+</style>
+<div class="container">
+  <div class="eyebrow">Deep dive · API key journey</div>
+  <h2>Getting an API key shouldn't feel like a maze.</h2>
+  <p>A developer comes to the portal with one goal: try an API. To do that, they need a key. On the live site, that simple goal turned into a loop. After logging in, people lost track of where they were, clicked "Get API key" a second time, copied the key, then had to work out how to get back to the spec page to paste it.</p>
+
+  <div class="ak-stats">
+    <div class="ak-stat warn"><div class="n">43%</div><div class="l">Average task success on logging in and requesting an API key</div></div>
+    <div class="ak-stat"><div class="n">73.8<small>C</small></div><div class="l">System Usability Scale score. Usable, but far from effortless</div></div>
+    <div class="ak-stat"><div class="n">60</div><div class="l">NPS from 50 developers. They liked the portal, not the path to a key</div></div>
+    <div class="ak-stat warn"><div class="n">9</div><div class="l">Steps to get a key and paste it where it's needed</div></div>
+  </div>
+  <p class="ak-note">Baseline from a benchmark study: participants did four tasks on the live site and on an InVision prototype, to set a score for future comparison. NPS comes from a survey of 50 developers.</p>
+
+  <div class="ak-figs">
+    <figure class="ak-fig"><img src="assets/api-key/live-boarding.png" alt="Live Merchant Boarding API page with a Get API Keys button"><figcaption><b>The key lived in the wrong place</b>"Get API Keys" sat on the product page, not on the spec page where developers actually paste it.</figcaption></figure>
+    <figure class="ak-fig"><img src="assets/api-key/live-cards.png" alt="Launchpad API cards on the live site"><figcaption><b>Too many clicks to a spec page</b>Every API card opened an overview first, so reaching a specific spec page took extra steps.</figcaption></figure>
+  </div>
+
+
+  <div class="ak-sub">
+    <div class="eyebrow">How the research built up</div>
+    <h3>Four studies kept pointing at the same journey.</h3>
+    <ol class="ak-tl">
+      <li class="key"><span class="when">Benchmark</span><b>Live site scored</b><p>Logging in and getting a key had the lowest task success, 43% on average.</p></li>
+      <li><span class="when">Survey</span><b>50 developers</b><p>Integration took too long compared to Stripe, and clear documentation mattered most.</p></li>
+      <li class="key"><span class="when">2022</span><b>API key flow compared</b><p>Comparison studies on the API key flow, including the two MVP options below.</p></li>
+      <li><span class="when">2023</span><b>Developer interviews</b><p>Every developer valued trying APIs in a sandbox, and all preferred self-service.</p></li>
+      <li class="key"><span class="when">Outcome</span><b>Re-design recommended</b><p>"Re-design API key journey" made the list of top recommendations.</p></li>
+    </ol>
+  </div>
+  <div class="ak-sub">
+    <div class="eyebrow">What developers told us</div>
+    <h3>Getting the key was half the job. Getting back was the hard part.</h3>
+    <div class="sticky-cluster" id="akQuotes">
+      <div class="cluster">
+        <div class="cluster-label">Finding the key</div>
+        <div class="sticky-grid">
+          <div class="sticky yellow">"Getting the API key should have been an option on the API specification page, but I had difficulty finding it."</div>
+          <div class="sticky yellow">"The little text link is not big enough and does not attract my attention."</div>
+          <div class="sticky yellow">"I was not able to find the sandbox area."</div>
+        </div>
+      </div>
+      <div class="cluster" style="margin-top:28px">
+        <div class="cluster-label">Finding the way back</div>
+        <div class="sticky-grid">
+          <div class="sticky pink">"It felt like I was going along a web of different pages to get the API key and to paste it."</div>
+          <div class="sticky pink">"After copying the API key, it's not intuitively clear to me how to return to the API specification page."</div>
+          <div class="sticky pink">"I used the back button of the browser to go to the API specs page."</div>
+          <div class="sticky blue">"Maybe have a split screen so you can copy and paste immediately."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="ak-sub">
+    <div class="eyebrow">Why it mattered</div>
+    <h3>For most visitors, the API key was their first real taste of the product.</h3>
+    <div class="ak-why">
+      <div class="ak-stat"><div class="n">85%</div><div class="l">of on-site survey respondents weren't Worldpay customers yet. They were evaluating, so a confusing first step could lose them.</div></div>
+      <div class="ak-stat"><div class="n">100%</div><div class="l">of developers in the 2023 interviews preferred self-service. They wanted to get a key and try things without talking to anyone.</div></div>
+    </div>
+    <blockquote class="ak-big-quote">"I just want an out the box solution that only needs a few lines of code and a nuget package, to launch. Keep it simple."<span>Developer, survey of 50 developers</span></blockquote>
+  </div>
+  <div class="ak-sub">
+    <div class="eyebrow">Benchmark</div>
+    <h3>How Google, Marqeta, Stripe, Adyen and Square handle it.</h3>
+    <p>The best portals treat getting a key as a short detour, not a new journey.</p>
+    <div class="ak-patterns">
+      <div class="ak-pattern"><div class="who">Google</div><b>Keep the developer's place</b><p>Login opens in a new tab, so the page you were on stays put.</p></div>
+      <div class="ak-pattern"><div class="who">Stripe</div><b>Credentials without the wait</b><p>Test credentials before you log in, and the API keys page opens in a new tab.</p></div>
+      <div class="ak-pattern"><div class="who">Adyen</div><b>Test and live, side by side</b><p>Separate modes at login and a toggle once you're in.</p></div>
+      <div class="ak-pattern"><div class="who">Square</div><b>A real developer dashboard</b><p>Developer and seller dashboards are separate, with a test application built in.</p></div>
+      <div class="ak-pattern"><div class="who">Marqeta</div><b>What to avoid</b><p>The processing email took 10 to 15 minutes to arrive.</p></div>
+      <div class="ak-pattern"><div class="who">Small helpers</div><b>Details that add up</b><p>Search across API keys, invite your team, favourites, and a live password checklist.</p></div>
+    </div>
+  </div>
+
+  <div class="ak-sub">
+    <div class="eyebrow">The journey</div>
+    <h3>From 9 steps with loops to 4 steps without them.</h3>
+    <p><span class="ak-result">Result</span> The redesign cut the journey to a working key from 9 steps to 4.</p>
+    <div class="ak-race-bar"><button type="button" class="ak-pill" id="akPlay"><span class="dot" aria-hidden="true"></span><span class="t-l">▶ Play both journeys</span></button><span class="ak-race-count" id="akRaceCount" aria-live="polite">Press play to watch them side by side.</span></div>
+    <div class="ak-journey" id="akRace">
+      <div class="ak-col">
+        <h4>Before the redesign <span>9 steps</span></h4>
+        <ol class="ak-steps">
+          <li>Land on the docs page</li>
+          <li>Go to the API spec page, try Get API key</li>
+          <li>Log in</li>
+          <li class="loop">Land back on the page they left</li>
+          <li class="loop">Click Get API key again</li>
+          <li>Land on the credentials page</li>
+          <li>Copy the API key</li>
+          <li class="loop">Find the way back to the spec page</li>
+          <li>Paste the key</li>
+        </ol>
+      </div>
+      <div class="ak-col">
+        <h4>After the redesign <span>4 steps</span></h4>
+        <ol class="ak-steps">
+          <li>Land on the docs page</li>
+          <li>Go to the API spec page, click Get API key</li>
+          <li>Log in, in a new tab</li>
+          <li class="hero">Back on the spec page, key already filled in</li>
+        </ol>
+        <span class="ak-race-done" id="akRaceDone" aria-hidden="true">Ready to try the API ✓</span>
+        <p class="foot">Then they're ready to try the API. No copying, no hunting for the way back.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ak-sub">
+    <div class="eyebrow">Before and after</div>
+    <h3>The fix in one picture.</h3>
+    <div class="ak-ctx">
+      <div class="ak-ctx-card"><span class="ak-ctx-tag">What this journey is</span><p>To call an API, a developer needs an API key, a unique code that proves who they are. On the portal they log in, copy the key from the credentials page, then paste it into the API spec page, where they can try the API.</p></div>
+      <div class="ak-ctx-card"><span class="ak-ctx-tag bad">The problem we fixed</span><p>After copying the key, nothing led back to the spec page. People used the browser's back button and lost their place. Task success on logging in and getting a key was just 43%.</p></div>
+    </div>
+    <div class="ak-sp-bar"><button type="button" class="ak-pill" id="akSpot" aria-pressed="true"><span class="dot" aria-hidden="true"></span><span class="t-l">Spotlight on</span></button></div>
+    <div class="ak-sp-grid" id="akSpGrid">
+      <figure class="ak-sp"><div class="ak-sp-shot"><img src="assets/api-key/live-credentials.png" alt="Live credentials page with a single key and a Copy Key link" loading="lazy"><span class="ak-sp-box" style="left:21%;top:40%;width:73%;height:21%"></span></div>
+        <figcaption><span class="ak-sp-tag bad">Before</span><b>Copy the key here, then find your own way back</b>The credentials page shows the key, but nothing points back to the spec page where it's needed.</figcaption></figure>
+      <figure class="ak-sp"><div class="ak-sp-shot"><img src="assets/api-key/future-autofill.png" alt="API specification page with the license key already filled in" loading="lazy"><span class="ak-sp-box good" style="left:22%;top:47%;width:37%;height:10%"></span></div>
+        <figcaption><span class="ak-sp-tag good">After</span><b>The key arrives on the spec page for you</b>After login, developers land back on the spec page with their key already filled in.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="ak-sub">
+    <div class="eyebrow">Testing the MVP</div>
+    <h3>Two options, tested with developers.</h3>
+    <p>In 2022 we ran comparison studies on the API key flow. Two directions went head to head.</p>
+    <div class="ak-options">
+      <div class="round-card"><div class="round-badge">A</div><h3>Land on the dashboard</h3><p style="font-size:14px;margin:0">After login, go straight to the credentials dashboard, copy the key, and follow a link back to the spec page.</p></div>
+      <div class="round-card"><div class="round-badge">B</div><h3>Back to where you left off</h3><p style="font-size:14px;margin:0">After login, return to the page you started on and carry on from there.</p></div>
+    </div>
+    <div class="ak-figs">
+      <figure class="ak-fig"><img src="assets/api-key/chart-easiest.png" alt="Chart: which option was easiest to get an API key"><figcaption><b>Both worked</b>15 said both options were equally easy, 13 preferred B and 9 preferred A.</figcaption></figure>
+      <div class="ak-poll" id="akPoll">
+        <span class="ak-ctx-tag">Your turn</span>
+        <p class="q" id="akPollQ">After logging in, where would you expect to land?</p>
+        <div class="ak-poll-opts" role="group" aria-labelledby="akPollQ">
+          <button type="button" class="ak-pill" data-k="dash" aria-pressed="false">Dashboard or credentials page</button>
+          <button type="button" class="ak-pill" data-k="left" aria-pressed="false">The page I left off</button>
+          <button type="button" class="ak-pill" data-k="home" aria-pressed="false">Homepage</button>
+        </div>
+        <div class="ak-bars" id="akBars" aria-live="polite" hidden></div>
+        <p class="ak-note" id="akPollNote" hidden>How developers answered in the MVP test: split between the dashboard and the page they left.</p>
+        <noscript><p class="ak-note">In the MVP test, 18 expected the dashboard after login and 16 the page they left.</p></noscript>
+      </div>
+    </div>
+    <ul class="ak-learn">
+      <li>The return path to the spec page was still the weak spot.</li>
+      <li>"Get API key" needed to be a real button, not a small text link.</li>
+      <li>The copy action needed to stand out more.</li>
+      <li>Two links on one API card sent people the wrong way.</li>
+      <li>People wanted a heading above the field where the key goes.</li>
+      <li>A simple step indicator would show where they are.</li>
+      <li>In wider testing, people preferred switching between the API spec and docs with a secondary navigation. That became the tabs in the redesigned flow.</li>
+    </ul>
+  </div>
+
+  <div class="ak-sub">
+    <div class="eyebrow">The redesigned flow</div>
+    <h3>Don't move the developer. Bring the key to them.</h3>
+    <div class="ak-flow two">
+      <figure class="ak-fig"><img src="assets/api-key/future-login.png" alt="Login screen opening in a new tab"><figcaption><span class="num">STEP 3</span><b>Log in, in a new tab</b>The spec page stays exactly where the developer left it.</figcaption></figure>
+      <figure class="ak-fig"><img src="assets/api-key/future-dashboard.png" alt="Future credentials dashboard listing every key"><figcaption><span class="num">ANYTIME</span><b>One place for every key</b>The credentials dashboard groups every key, with copy on each row.</figcaption></figure>
+    </div>
+    <div class="ak-hs">
+      <div class="ak-hs-shot">
+        <img src="assets/api-key/future-autofill.png" alt="API spec page with the license key already filled in" loading="lazy">
+        <button type="button" class="ak-pin" style="left:41%;top:52%" data-p="0" aria-pressed="false" aria-label="Decision 1: the key is already filled in">1</button>
+        <button type="button" class="ak-pin" style="left:55%;top:52%" data-p="1" aria-pressed="false" aria-label="Decision 2: change it if you need to">2</button>
+        <button type="button" class="ak-pin" style="left:16%;top:13%" data-p="2" aria-pressed="false" aria-label="Decision 3: docs and spec side by side">3</button>
+        <button type="button" class="ak-pin" style="left:84%;top:13%" data-p="3" aria-pressed="false" aria-label="Decision 4: the dashboard is one click away">4</button>
+      </div>
+      <div class="ak-hs-panel" id="akHsPanel" aria-live="polite"><span class="num" style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--ink);color:#fff;border-radius:999px;padding:4px 10px">STEP 4</span><b>Key already filled in</b><p>Back on the spec page, the key is in place. Tap a green pin to see the decision behind each part of the screen.</p></div>
+    </div>
+    <div class="ak-chips">
+      <span class="ak-chip"><b>+</b> One API key per organisation</span>
+      <span class="ak-chip"><b>+</b> Search APIs on the credentials dashboard</span>
+      <span class="ak-chip"><b>+</b> Key generated at login</span>
+      <span class="ak-chip"><b>+</b> Test and live keys</span>
+      <span class="ak-chip"><b>+</b> "API keys" replaces "Get API key" once logged in</span>
+      <span class="ak-chip"><b>+</b> Key, then copy, then a link to where it goes</span>
+      <span class="ak-chip"><b>+</b> Sandbox inside the dashboard</span>
+    </div>
+  </div>
+
+
+  <div class="ak-sub">
+    <div class="eyebrow">What happened next</div>
+    <h3>The research turned into a roadmap.</h3>
+    <p>Developer interviews in 2023 confirmed the direction. Re-designing the API key journey became one of the top recommendations, and the team acted on it.</p>
+    <div class="ak-next">
+      <div class="round-card rec"><h3>Recommended</h3><ul><li>Re-design the API key journey</li><li>Give users much more information before login</li><li>Prioritise documentation in the navigation</li></ul></div>
+      <div class="round-card"><h3>Actions taken</h3><ul><li>A complete re-design of the API key flow</li><li>Sandbox and production environments inside the logged-in dashboard</li><li>A home page with clear, developer-focused calls to action</li></ul></div>
+    </div>
+  </div>
+  <div class="ak-sub">
+    <span class="im-tag">Result and targets</span>
+    <h3>One result, three targets.</h3>
+    <p>Cutting the journey from 9 steps to 4 is a result of the redesign. I couldn't run timed tests on the new flow, so the other three figures are targets, with the methods I'd use to prove them.</p>
+    <div class="impact-grid">
+      <div class="impact-card"><span class="ak-result" style="align-self:flex-start">Result</span><div class="impact-stat"><span class="down">↓</span><span class="down">4</span></div><h3>Steps to a working key, down from 9</h3><p>Every loop back between login, the dashboard and the spec page is gone.</p><div class="im-how"><b>How:</b> developers return to the spec page after login with the key already filled in.</div></div>
+      <div class="impact-card"><div class="impact-stat"><span class="up">↑</span><span class="up">43%</span></div><h3>Task success above today's baseline</h3><p>More developers get a key and use it without help.</p><div class="im-how"><b>Measure:</b> re-run the same login and API key tasks on the new flow.</div></div>
+      <div class="impact-card"><div class="impact-stat"><span class="up">↑</span><span class="up">73.8</span></div><h3>SUS above grade C</h3><p>Make the experience feel effortless, not just usable.</p><div class="im-how"><b>Measure:</b> the same SUS questionnaire, so scores line up.</div></div>
+      <div class="impact-card"><div class="impact-stat"><span class="up">≥</span><span class="up">60</span></div><h3>Keep NPS where it is</h3><p>Remove friction without losing what developers already liked.</p><div class="im-how"><b>Measure:</b> NPS survey with a similar group of developers.</div></div>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+<div class="cs-tabs-wrap" data-where="bottom"><div class="container">
+  <div class="cs-tabs-label">Continue with the other journey</div>
+  <div class="cs-tabs" role="tablist" aria-label="Journeys in this case study">
+    <button type="button" class="cs-tab" role="tab" data-tab="portal" aria-selected="true"><span class="t-n" aria-hidden="true">1</span><span class="t-l">Unifying two portals</span></button>
+    <button type="button" class="cs-tab" role="tab" data-tab="api-key" aria-selected="false"><span class="t-n" aria-hidden="true">2</span><span class="t-l">Getting an API key</span></button>
+  </div>
+</div></div>
 <!-- ── 2b. MY JOURNEY ── -->
 <section id="journey">
 <style>
@@ -1875,5 +2268,100 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 </script>
 
 <script src="/casestudy/portfolio-bar.js"></script>
+<script>
+/* Journey tabs: show one journey at a time; #api-key opens journey 2. */
+{
+  const panels=[...document.querySelectorAll('.cs-panel')];
+  const tabs=[...document.querySelectorAll('.cs-tab')];
+  const show=(name,scroll)=>{
+    panels.forEach(p=>{p.hidden=p.dataset.panel!==name});
+    tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.tab===name)));
+    window.dispatchEvent(new Event('resize'));
+    if(scroll){const top=document.querySelector('.cs-tabs-wrap[data-where="top"]');if(top)window.scrollTo({top:top.getBoundingClientRect().top+window.scrollY-120,behavior:'smooth'});}
+  };
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    show(t.dataset.tab,true);
+    history.replaceState(null,'',t.dataset.tab==='api-key'?'#api-key':location.pathname+location.search);
+  }));
+  const fromHash=()=>{
+    const id=location.hash.slice(1); if(!id) return;
+    const el=document.getElementById(id); const panel=el&&el.closest('.cs-panel');
+    if(panel&&panel.hidden){show(panel.dataset.panel,false);requestAnimationFrame(()=>el.scrollIntoView());}
+  };
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]'); if(!a) return;
+    const el=document.getElementById(a.getAttribute('href').slice(1)); const panel=el&&el.closest('.cs-panel');
+    if(panel&&panel.hidden) show(panel.dataset.panel,false);
+  },true);
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+}
+</script>
+<script>
+/* Spotlight toggle on the API key before/after */
+{
+  const b=document.getElementById('akSpot'),g=document.getElementById('akSpGrid');
+  if(b&&g)b.addEventListener('click',()=>{const off=g.classList.toggle('off');b.setAttribute('aria-pressed',String(!off));b.querySelector('.t-l').textContent=off?'Spotlight off':'Spotlight on';});
+}
+/* API key journey interactions: race, poll, hotspots, quote wall */
+{
+  const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* race */
+  const race=document.getElementById('akRace'),play=document.getElementById('akPlay');
+  if(race&&play){
+    const [A,B]=[...race.querySelectorAll('.ak-steps')].map(ol=>[...ol.children]);
+    const count=document.getElementById('akRaceCount'),done=document.getElementById('akRaceDone'),lbl=play.querySelector('.t-l');
+    let t=null;
+    play.addEventListener('click',()=>{
+      clearInterval(t);[...A,...B].forEach(li=>li.classList.remove('on'));done.classList.remove('show');
+      let i=0;play.disabled=true;
+      const tick=()=>{
+        A.forEach((li,j)=>li.classList.toggle('on',j===i));
+        B.forEach((li,j)=>li.classList.toggle('on',j===i));
+        if(i===B.length-1){done.classList.add('show');count.textContent=`Step ${i+1}: the redesign is done. The old journey keeps going.`}
+        else if(i<B.length)count.textContent=`Step ${i+1}: both journeys still going.`;
+        else count.textContent=`Step ${i+1} of the old journey.`;
+        if(i>=A.length-1){clearInterval(t);play.disabled=false;lbl.textContent='↺ Play again';count.textContent=`Before: ${A.length} steps with loops. After: ${B.length}.`;setTimeout(()=>A.concat(B).forEach(li=>li.classList.remove('on')),900)}
+        i++;
+      };
+      tick();t=setInterval(tick,fast?200:800);
+    });
+  }
+  /* poll: wrap-up answers from the MVP test */
+  const poll=document.getElementById('akPoll');
+  if(poll){
+    const votes=[{k:'dash',l:'Dashboard or credentials page',n:18},{k:'left',l:'The page I left off',n:16},{k:'home',l:'Homepage',n:4},{k:'none',l:'None of them',n:1},{k:'any',l:'Does not matter',n:1}];
+    const max=Math.max(...votes.map(v=>v.n)),bars=document.getElementById('akBars'),btns=[...poll.querySelectorAll('.ak-pill')];
+    btns.forEach(b=>b.addEventListener('click',()=>{
+      btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      bars.innerHTML=votes.map(v=>`<div class="ak-bar${v.k===b.dataset.k?' mine':''}"><span>${v.l}</span><div class="ak-track"><div class="ak-fill" data-w="${v.n/max*100}"></div></div><span class="n">${v.n}</span></div>`).join('');
+      bars.hidden=false;document.getElementById('akPollNote').hidden=false;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>bars.querySelectorAll('.ak-fill').forEach(f=>f.style.width=f.dataset.w+'%')));
+    }));
+  }
+  /* hotspots */
+  const panel=document.getElementById('akHsPanel'),pins=[...document.querySelectorAll('.ak-pin')];
+  const notes=[
+    ['The key is already filled in','After login, developers land back on the spec page with their key in place. No copying, no pasting.'],
+    ['Change it if you need to','A "Change" button sits right beside the key, for developers with more than one.'],
+    ['Docs and spec side by side','Documentation and API Specification are tabs on the same page, so nobody hunts for the spec page.'],
+    ['The dashboard is one click away','A Dashboard link in the header means the credentials page is never hidden.']
+  ];
+  pins.forEach(p=>p.addEventListener('click',()=>{
+    pins.forEach(x=>x.setAttribute('aria-pressed',String(x===p)));
+    const [h,d]=notes[+p.dataset.p];panel.innerHTML='';
+    const tag=document.createElement('span');tag.className='ak-ctx-tag';tag.textContent=`Decision ${+p.dataset.p+1} of 4`;
+    const bt=document.createElement('b');bt.textContent=h;const pd=document.createElement('p');pd.textContent=d;panel.append(tag,bt,pd);
+  }));
+  /* quote wall builds on scroll */
+  const wall=document.getElementById('akQuotes');
+  if(wall&&!fast&&'IntersectionObserver' in window){
+    wall.classList.add('ak-reveal');
+    const notesEl=[...wall.querySelectorAll('.sticky')];
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.disconnect();notesEl.forEach((n,i)=>setTimeout(()=>n.classList.add('in'),i*220))}})},{threshold:.25});
+    io.observe(wall);
+  }
+}
+</script>
 </body>
 </html>
