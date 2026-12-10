@@ -1745,6 +1745,47 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 .ak-sp-tag.bad{background:#FFF4C2;color:#7A5C00}.ak-sp-tag.good{background:#4BCD3E;color:#001C25}
 @media (max-width:860px){.ak-ctx,.ak-sp-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.ak-sp-box{transition:none}}
+/* Journey race */
+.ak-race-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.ak-race-count{font-size:14px;color:var(--ink-muted)}
+.ak-steps li{transition:background .25s,border-color .25s,transform .25s,color .25s}
+.ak-steps li.on{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateX(6px)}
+.ak-steps li.on::before{background:#4BCD3E;border-color:#4BCD3E;color:#001C25}
+.ak-steps li.loop.on{background:#FFE58A;border-color:#E0B800;color:var(--ink)}
+.ak-steps li.on::after{color:#8B6E00}
+.ak-race-done{display:inline-block;margin-top:12px;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;background:#4BCD3E;color:#001C25;opacity:0;transition:opacity .3s}
+.ak-race-done.show{opacity:1}
+/* Poll */
+.ak-poll{background:var(--surface-card);border:1px solid var(--border);border-radius:14px;padding:22px}
+.ak-poll .q{font-weight:700;color:var(--ink);font-size:16px;margin:8px 0 14px}
+.ak-poll-opts{display:flex;flex-wrap:wrap;gap:8px}
+.ak-poll-opts .ak-pill{min-height:40px;padding:0 16px;font-size:14px;background:var(--surface-card);color:var(--ink);border-color:var(--border)}
+.ak-poll-opts .ak-pill[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ak-bars{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.ak-bars[hidden]{display:none}
+.ak-bar{display:grid;grid-template-columns:minmax(0,11em) 1fr 2.5em;gap:10px;align-items:center;font-size:14px;color:var(--ink)}
+.ak-track{height:12px;border-radius:999px;background:#F2F2EF;overflow:hidden}
+.ak-fill{height:100%;width:0;border-radius:999px;background:#B9C1C4;transition:width .8s ease}
+.ak-bar.mine .ak-fill{background:#4BCD3E}.ak-bar.mine span:first-child{font-weight:700}
+.ak-bar .n{text-align:right;font-variant-numeric:tabular-nums}
+.ak-poll .ak-note{margin-top:14px}
+/* Hotspots */
+.ak-hs{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:28px}
+.ak-hs-shot{position:relative;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#01202A}
+.ak-hs-shot img{display:block;width:100%;height:auto}
+.ak-pin{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;padding:0;border-radius:999px;border:2px solid #fff;background:#4BCD3E;color:#001C25;font:700 14px/1 var(--sans,inherit);cursor:pointer;box-shadow:0 0 0 0 rgba(75,205,62,.6);animation:akPulse 2s infinite}
+.ak-pin[aria-pressed="true"]{background:#fff;animation:none}
+.ak-pin:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes akPulse{70%{box-shadow:0 0 0 10px rgba(75,205,62,0)}100%{box-shadow:0 0 0 0 rgba(75,205,62,0)}}
+.ak-hs-panel{background:var(--surface-card);border:1px solid var(--border);border-radius:14px;padding:22px;min-height:170px}
+.ak-hs-panel b{display:block;font-size:17px;color:var(--ink);margin:10px 0 6px}
+.ak-hs-panel p{font-size:15px;margin:0;max-width:none}
+.ak-flow.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Quote wall builds on scroll */
+.ak-reveal .sticky{opacity:0;transform:translateY(14px) rotate(var(--r,0deg));transition:opacity .45s ease,transform .45s ease}
+.ak-reveal .sticky.in{opacity:1;transform:rotate(var(--r,0deg))}
+@media (max-width:860px){.ak-hs,.ak-flow.two{grid-template-columns:1fr}.ak-bar{grid-template-columns:minmax(0,8em) 1fr 2.2em}}
+@media (prefers-reduced-motion:reduce){.ak-steps li,.ak-fill,.ak-race-done,.ak-reveal .sticky{transition:none}.ak-pin{animation:none}}
 .ak-quote{margin-top:40px;font-family:var(--serif);font-size:30px;line-height:1.25;color:var(--ink);max-width:760px;letter-spacing:-.01em}
 .ak-quote span{color:var(--accent)}
 @media (max-width:860px){.ak-stats{grid-template-columns:1fr 1fr}.ak-figs,.ak-journey,.ak-options,.ak-learn,.ak-flow,.ak-patterns{grid-template-columns:1fr}}
@@ -1782,7 +1823,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
   <div class="ak-sub">
     <div class="eyebrow">What developers told us</div>
     <h3>Getting the key was half the job. Getting back was the hard part.</h3>
-    <div class="sticky-cluster">
+    <div class="sticky-cluster" id="akQuotes">
       <div class="cluster">
         <div class="cluster-label">Finding the key</div>
         <div class="sticky-grid">
@@ -1831,7 +1872,8 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
     <div class="eyebrow">The journey</div>
     <h3>From 9 steps with loops to 4 steps without them.</h3>
     <p><span class="ak-result">Result</span> The redesign cut the journey to a working key from 9 steps to 4.</p>
-    <div class="ak-journey">
+    <div class="ak-race-bar"><button type="button" class="ak-pill" id="akPlay"><span class="dot" aria-hidden="true"></span><span class="t-l">▶ Play both journeys</span></button><span class="ak-race-count" id="akRaceCount" aria-live="polite">Press play to watch them side by side.</span></div>
+    <div class="ak-journey" id="akRace">
       <div class="ak-col">
         <h4>Before the redesign <span>9 steps</span></h4>
         <ol class="ak-steps">
@@ -1854,6 +1896,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
           <li>Log in, in a new tab</li>
           <li class="hero">Back on the spec page, key already filled in</li>
         </ol>
+        <span class="ak-race-done" id="akRaceDone" aria-hidden="true">Ready to try the API ✓</span>
         <p class="foot">Then they're ready to try the API. No copying, no hunting for the way back.</p>
       </div>
     </div>
@@ -1885,7 +1928,18 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
     </div>
     <div class="ak-figs">
       <figure class="ak-fig"><img src="assets/api-key/chart-easiest.png" alt="Chart: which option was easiest to get an API key"><figcaption><b>Both worked</b>15 said both options were equally easy, 13 preferred B and 9 preferred A.</figcaption></figure>
-      <figure class="ak-fig"><img src="assets/api-key/chart-landing.png" alt="Chart: where people expect to land after login"><figcaption><b>Split on where to land</b>18 expected the dashboard after login, 16 the page they left.</figcaption></figure>
+      <div class="ak-poll" id="akPoll">
+        <span class="ak-ctx-tag">Your turn</span>
+        <p class="q" id="akPollQ">After logging in, where would you expect to land?</p>
+        <div class="ak-poll-opts" role="group" aria-labelledby="akPollQ">
+          <button type="button" class="ak-pill" data-k="dash" aria-pressed="false">Dashboard or credentials page</button>
+          <button type="button" class="ak-pill" data-k="left" aria-pressed="false">The page I left off</button>
+          <button type="button" class="ak-pill" data-k="home" aria-pressed="false">Homepage</button>
+        </div>
+        <div class="ak-bars" id="akBars" aria-live="polite" hidden></div>
+        <p class="ak-note" id="akPollNote" hidden>How developers answered in the MVP test: split between the dashboard and the page they left.</p>
+        <noscript><p class="ak-note">In the MVP test, 18 expected the dashboard after login and 16 the page they left.</p></noscript>
+      </div>
     </div>
     <ul class="ak-learn">
       <li>The return path to the spec page was still the weak spot.</li>
@@ -1901,10 +1955,19 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
   <div class="ak-sub">
     <div class="eyebrow">The redesigned flow</div>
     <h3>Don't move the developer. Bring the key to them.</h3>
-    <div class="ak-flow">
+    <div class="ak-flow two">
       <figure class="ak-fig"><img src="assets/api-key/future-login.png" alt="Login screen opening in a new tab"><figcaption><span class="num">STEP 3</span><b>Log in, in a new tab</b>The spec page stays exactly where the developer left it.</figcaption></figure>
-      <figure class="ak-fig"><img src="assets/api-key/future-autofill.png" alt="API spec page with the license key already filled in"><figcaption><span class="num">STEP 4</span><b>Key already filled in</b>Back on the spec page, the key is in place, with a "Change" option if needed.</figcaption></figure>
       <figure class="ak-fig"><img src="assets/api-key/future-dashboard.png" alt="Future credentials dashboard listing every key"><figcaption><span class="num">ANYTIME</span><b>One place for every key</b>The credentials dashboard groups every key, with copy on each row.</figcaption></figure>
+    </div>
+    <div class="ak-hs">
+      <div class="ak-hs-shot">
+        <img src="assets/api-key/future-autofill.png" alt="API spec page with the license key already filled in" loading="lazy">
+        <button type="button" class="ak-pin" style="left:41%;top:52%" data-p="0" aria-pressed="false" aria-label="Decision 1: the key is already filled in">1</button>
+        <button type="button" class="ak-pin" style="left:55%;top:52%" data-p="1" aria-pressed="false" aria-label="Decision 2: change it if you need to">2</button>
+        <button type="button" class="ak-pin" style="left:16%;top:13%" data-p="2" aria-pressed="false" aria-label="Decision 3: docs and spec side by side">3</button>
+        <button type="button" class="ak-pin" style="left:84%;top:13%" data-p="3" aria-pressed="false" aria-label="Decision 4: the dashboard is one click away">4</button>
+      </div>
+      <div class="ak-hs-panel" id="akHsPanel" aria-live="polite"><span class="num" style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--ink);color:#fff;border-radius:999px;padding:4px 10px">STEP 4</span><b>Key already filled in</b><p>Back on the spec page, the key is in place. Tap a green pin to see the decision behind each part of the screen.</p></div>
     </div>
     <div class="ak-chips">
       <span class="ak-chip"><b>+</b> One API key per organisation</span>
@@ -2239,6 +2302,65 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 {
   const b=document.getElementById('akSpot'),g=document.getElementById('akSpGrid');
   if(b&&g)b.addEventListener('click',()=>{const off=g.classList.toggle('off');b.setAttribute('aria-pressed',String(!off));b.querySelector('.t-l').textContent=off?'Spotlight off':'Spotlight on';});
+}
+/* API key journey interactions: race, poll, hotspots, quote wall */
+{
+  const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* race */
+  const race=document.getElementById('akRace'),play=document.getElementById('akPlay');
+  if(race&&play){
+    const [A,B]=[...race.querySelectorAll('.ak-steps')].map(ol=>[...ol.children]);
+    const count=document.getElementById('akRaceCount'),done=document.getElementById('akRaceDone'),lbl=play.querySelector('.t-l');
+    let t=null;
+    play.addEventListener('click',()=>{
+      clearInterval(t);[...A,...B].forEach(li=>li.classList.remove('on'));done.classList.remove('show');
+      let i=0;play.disabled=true;
+      const tick=()=>{
+        A.forEach((li,j)=>li.classList.toggle('on',j===i));
+        B.forEach((li,j)=>li.classList.toggle('on',j===i));
+        if(i===B.length-1){done.classList.add('show');count.textContent=`Step ${i+1}: the redesign is done. The old journey keeps going.`}
+        else if(i<B.length)count.textContent=`Step ${i+1}: both journeys still going.`;
+        else count.textContent=`Step ${i+1} of the old journey.`;
+        if(i>=A.length-1){clearInterval(t);play.disabled=false;lbl.textContent='↺ Play again';count.textContent=`Before: ${A.length} steps with loops. After: ${B.length}.`;setTimeout(()=>A.concat(B).forEach(li=>li.classList.remove('on')),900)}
+        i++;
+      };
+      tick();t=setInterval(tick,fast?200:800);
+    });
+  }
+  /* poll: wrap-up answers from the MVP test */
+  const poll=document.getElementById('akPoll');
+  if(poll){
+    const votes=[{k:'dash',l:'Dashboard or credentials page',n:18},{k:'left',l:'The page I left off',n:16},{k:'home',l:'Homepage',n:4},{k:'none',l:'None of them',n:1},{k:'any',l:'Does not matter',n:1}];
+    const max=Math.max(...votes.map(v=>v.n)),bars=document.getElementById('akBars'),btns=[...poll.querySelectorAll('.ak-pill')];
+    btns.forEach(b=>b.addEventListener('click',()=>{
+      btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      bars.innerHTML=votes.map(v=>`<div class="ak-bar${v.k===b.dataset.k?' mine':''}"><span>${v.l}</span><div class="ak-track"><div class="ak-fill" data-w="${v.n/max*100}"></div></div><span class="n">${v.n}</span></div>`).join('');
+      bars.hidden=false;document.getElementById('akPollNote').hidden=false;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>bars.querySelectorAll('.ak-fill').forEach(f=>f.style.width=f.dataset.w+'%')));
+    }));
+  }
+  /* hotspots */
+  const panel=document.getElementById('akHsPanel'),pins=[...document.querySelectorAll('.ak-pin')];
+  const notes=[
+    ['The key is already filled in','After login, developers land back on the spec page with their key in place. No copying, no pasting.'],
+    ['Change it if you need to','A "Change" button sits right beside the key, for developers with more than one.'],
+    ['Docs and spec side by side','Documentation and API Specification are tabs on the same page, so nobody hunts for the spec page.'],
+    ['The dashboard is one click away','A Dashboard link in the header means the credentials page is never hidden.']
+  ];
+  pins.forEach(p=>p.addEventListener('click',()=>{
+    pins.forEach(x=>x.setAttribute('aria-pressed',String(x===p)));
+    const [h,d]=notes[+p.dataset.p];panel.innerHTML='';
+    const tag=document.createElement('span');tag.className='ak-ctx-tag';tag.textContent=`Decision ${+p.dataset.p+1} of 4`;
+    const bt=document.createElement('b');bt.textContent=h;const pd=document.createElement('p');pd.textContent=d;panel.append(tag,bt,pd);
+  }));
+  /* quote wall builds on scroll */
+  const wall=document.getElementById('akQuotes');
+  if(wall&&!fast&&'IntersectionObserver' in window){
+    wall.classList.add('ak-reveal');
+    const notesEl=[...wall.querySelectorAll('.sticky')];
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.disconnect();notesEl.forEach((n,i)=>setTimeout(()=>n.classList.add('in'),i*220))}})},{threshold:.25});
+    io.observe(wall);
+  }
 }
 </script>
 </body>
