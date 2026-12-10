@@ -1721,6 +1721,30 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
 .ak-next .rec li::before{content:'→';color:var(--accent)}
 @media (max-width:860px){.ak-tl{grid-template-columns:1fr;gap:0}.ak-tl::before{top:0;bottom:0;left:7px;right:auto;width:2px;height:auto}.ak-tl li{padding:0 0 22px 32px}.ak-tl li::before{top:2px}.ak-why,.ak-next{grid-template-columns:1fr}}
 .ak-result{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;background:#4BCD3E;color:#001C25;padding:4px 10px;margin-right:8px;vertical-align:2px}
+.ak-ctx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.ak-ctx-card{background:var(--surface-card);border:1px solid var(--border);border-radius:14px;padding:22px}
+.ak-ctx-card p{font-size:15px;margin:10px 0 0;max-width:none}
+.ak-ctx-tag{display:inline-block;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;background:#F2F2EF;color:var(--ink)}
+.ak-ctx-tag.bad{background:#FFF4C2;color:#7A5C00}
+.ak-sp-bar{margin-top:24px}
+.ak-pill{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-weight:600;font-size:15px;font-family:var(--pf-display,inherit)}
+.ak-pill .dot{width:10px;height:10px;border-radius:999px;background:#4BCD3E}
+.ak-pill[aria-pressed="false"]{background:var(--surface-card);color:var(--ink);border-color:var(--border)}
+.ak-pill[aria-pressed="false"] .dot{background:var(--ink-faint)}
+.ak-pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ak-sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px;align-items:start}
+.ak-sp{margin:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface-card)}
+.ak-sp-shot{position:relative;overflow:hidden;background:#01202A}
+.ak-sp-shot img{display:block;width:100%;height:auto}
+.ak-sp-box{position:absolute;border:3px solid #F2B705;border-radius:8px;box-shadow:0 0 0 9999px rgba(0,10,14,.62);transition:box-shadow .35s,border-color .35s}
+.ak-sp-box.good{border-color:#4BCD3E}
+.ak-sp-grid.off .ak-sp-box{box-shadow:0 0 0 9999px rgba(0,10,14,0);border-color:transparent}
+.ak-sp figcaption{padding:14px 18px;font-size:14px;color:var(--ink-muted);line-height:1.5}
+.ak-sp figcaption b{display:block;color:var(--ink);font-size:16px;margin:6px 0 2px}
+.ak-sp-tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.ak-sp-tag.bad{background:#FFF4C2;color:#7A5C00}.ak-sp-tag.good{background:#4BCD3E;color:#001C25}
+@media (max-width:860px){.ak-ctx,.ak-sp-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ak-sp-box{transition:none}}
 .ak-quote{margin-top:40px;font-family:var(--serif);font-size:30px;line-height:1.25;color:var(--ink);max-width:760px;letter-spacing:-.01em}
 .ak-quote span{color:var(--accent)}
 @media (max-width:860px){.ak-stats{grid-template-columns:1fr 1fr}.ak-figs,.ak-journey,.ak-options,.ak-learn,.ak-flow,.ak-patterns{grid-template-columns:1fr}}
@@ -1832,6 +1856,22 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
         </ol>
         <p class="foot">Then they're ready to try the API. No copying, no hunting for the way back.</p>
       </div>
+    </div>
+  </div>
+
+  <div class="ak-sub">
+    <div class="eyebrow">Before and after</div>
+    <h3>The fix in one picture.</h3>
+    <div class="ak-ctx">
+      <div class="ak-ctx-card"><span class="ak-ctx-tag">What this journey is</span><p>To call an API, a developer needs an API key, a unique code that proves who they are. On the portal they log in, copy the key from the credentials page, then paste it into the API spec page, where they can try the API.</p></div>
+      <div class="ak-ctx-card"><span class="ak-ctx-tag bad">The problem we fixed</span><p>After copying the key, nothing led back to the spec page. People used the browser's back button and lost their place. Task success on logging in and getting a key was just 43%.</p></div>
+    </div>
+    <div class="ak-sp-bar"><button type="button" class="ak-pill" id="akSpot" aria-pressed="true"><span class="dot" aria-hidden="true"></span><span class="t-l">Spotlight on</span></button></div>
+    <div class="ak-sp-grid" id="akSpGrid">
+      <figure class="ak-sp"><div class="ak-sp-shot"><img src="assets/api-key/live-credentials.png" alt="Live credentials page with a single key and a Copy Key link" loading="lazy"><span class="ak-sp-box" style="left:21%;top:40%;width:73%;height:21%"></span></div>
+        <figcaption><span class="ak-sp-tag bad">Before</span><b>Copy the key here, then find your own way back</b>The credentials page shows the key, but nothing points back to the spec page where it's needed.</figcaption></figure>
+      <figure class="ak-sp"><div class="ak-sp-shot"><img src="assets/api-key/future-autofill.png" alt="API specification page with the license key already filled in" loading="lazy"><span class="ak-sp-box good" style="left:22%;top:47%;width:37%;height:10%"></span></div>
+        <figcaption><span class="ak-sp-tag good">After</span><b>The key arrives on the spec page for you</b>After login, developers land back on the spec page with their key already filled in.</figcaption></figure>
     </div>
   </div>
 
@@ -2192,6 +2232,13 @@ html{scrollbar-width:thin;scrollbar-color:rgba(160,180,190,.28) transparent}
   },true);
   window.addEventListener('hashchange',fromHash);
   fromHash();
+}
+</script>
+<script>
+/* Spotlight toggle on the API key before/after */
+{
+  const b=document.getElementById('akSpot'),g=document.getElementById('akSpGrid');
+  if(b&&g)b.addEventListener('click',()=>{const off=g.classList.toggle('off');b.setAttribute('aria-pressed',String(!off));b.querySelector('.t-l').textContent=off?'Spotlight off':'Spotlight on';});
 }
 </script>
 </body>
